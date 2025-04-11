@@ -1,4 +1,4 @@
-package org.tp1-equipoLAXI;
+package org.tp1equipoLAXI;
 
 public class Main {
     public static void main(String[] args) {
