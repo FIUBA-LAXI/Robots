@@ -8,4 +8,5 @@ package org.tp1equipoLAXI.modelo;
  * implementados mediante polimorfismo.
  */
 public class Robot {
+
 }
