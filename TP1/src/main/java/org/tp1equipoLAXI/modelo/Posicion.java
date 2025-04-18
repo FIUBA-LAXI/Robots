@@ -1,5 +1,7 @@
 package org.tp1equipoLAXI.modelo;
 
+import java.awt.*;
+
 public class Posicion {
     private int x;
     private int y;
@@ -17,16 +19,12 @@ public class Posicion {
         return y;
     }
 
+    public Point getPosicion() {
+        return new Point(x, y);
+    }
+
     public void actualizarPosicion(int nueva_x, int nueva_y) {
         this.x = nueva_x;
         this.y = nueva_y;
-    }
-
-    public boolean esIgual(Posicion otraPosicion) {
-        return this.x == otraPosicion.x && this.y == otraPosicion.y;
-    }
-
-    public int distancia(Posicion otraPosicion) {
-        return Math.abs(this.x - otraPosicion.x) + Math.abs(this.y - otraPosicion.y);
     }
 }

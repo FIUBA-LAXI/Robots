@@ -7,6 +7,11 @@ package org.tp1equipoLAXI.modelo;
  * Existen dos subtipos: RobotLento (1x) y RobotRapido (2x),
  * implementados mediante polimorfismo.
  */
-public class Robot {
+public abstract class Robot extends Posicion {
 
+    public Robot(int posicion_x, int posicion_y) {
+        super(posicion_x, posicion_y);
+    }
+
+    public abstract void moverHaciaJugador(Jugador jugador, Tablero tablero);
 }

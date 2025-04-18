@@ -16,12 +16,12 @@ public class Juego {
     private int nivelActual;
     private int recursosRecolectados;
 
-    public Juego(int filas, int columnas) {
-        this.tablero = new Tablero(filas, columnas);
+    public Juego(int filas, int columnas, int numRobots, int nivelActual) {
+        this.tablero = new Tablero(filas, columnas, 4);
         Point centro = tablero.obtenerCentro();
         this.jugador = new Jugador(centro.x, centro.y); // Posición inicial del jugador
-        this.robots = new Robot[5]; // Ejemplo: 5 robots
-        this.nivelActual = 1;
+        this.robots = new Robot[numRobots]; // Ejemplo: 5 robots
+        this.nivelActual = nivelActual;
         this.recursosRecolectados = 0;
     }
 
