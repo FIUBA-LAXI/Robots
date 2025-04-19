@@ -12,11 +12,14 @@ public class Tablero {
     private final int filas;
     private final int columnas;
     private Recolectable[] recolectables;
+    private Incendio[] incendios;
+    MotorDeColisiones motor;
 
     public Tablero(int filas, int columnas, int cantidadRecolectables) {
         this.filas = filas;
         this.columnas = columnas;
         this.recolectables = new Recolectable[cantidadRecolectables];
+        this.motor = new MotorDeColisiones();
     }
 
     /*
@@ -45,6 +48,22 @@ public class Tablero {
 
     public Recolectable[] getRecolectables() {
         return recolectables;
+    }
+
+    public Incendio[] getIncendios() {
+        return incendios;
+    }
+
+    private void agregarIncendio(Incendio incendio) {
+        if (incendios == null) {
+            incendios = new Incendio[1];
+            incendios[0] = incendio;
+        } else {
+            Incendio[] nuevoArray = new Incendio[incendios.length + 1];
+            System.arraycopy(incendios, 0, nuevoArray, 0, incendios.length);
+            nuevoArray[nuevoArray.length - 1] = incendio;
+            incendios = nuevoArray;
+        }
     }
 
     public Point obtenerCentro() {
@@ -88,6 +107,5 @@ public class Tablero {
         }
         return (x >= 0 && x < filas && y >= 0 && y < columnas);
     }
-
 }
 

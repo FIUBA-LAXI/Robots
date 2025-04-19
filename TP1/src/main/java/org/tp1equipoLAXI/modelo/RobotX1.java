@@ -1,29 +1,37 @@
 package org.tp1equipoLAXI.modelo;
 
 public class RobotX1 extends Robot{
-    public RobotX1(int posicion_x, int posicion_y) {
-        super(posicion_x, posicion_y);
+    public RobotX1(int posicionX, int posicionY) {
+        super(posicionX, posicionY);
     }
 
     @Override
     public void moverHaciaJugador(Jugador jugador, Tablero tablero) {
-        int nueva_x = getX();
-        int nueva_y = getY();
+        int[] pasos = calcularPasosHaciaJugador(jugador);
+        int destinoX = getX() + pasos[0];
+        int destinoY = getY() + pasos[1];
 
-        if (jugador.getX() > getX()) {
-            nueva_x++;
-        } else if (jugador.getX() < getX()) {
-            nueva_x--;
+        // Intentar el movimiento ideal (incluye diagonal)
+        if (validarMovimientoPasoAPaso(getX(), getY(), destinoX, destinoY, tablero)) {
+            actualizarPosicion(destinoX, destinoY);
+            return;
         }
 
-        if (jugador.getY() > getY()) {
-            nueva_y++;
-        } else if (jugador.getY() < getY()) {
-            nueva_y--;
+        // Intentar solo eje X
+        if (validarMovimientoPasoAPaso(getX(), getY(), destinoX, getY(), tablero)) {
+            actualizarPosicion(destinoX, getY());
+            return;
         }
 
-        if (tablero.validarMovimiento(nueva_x, nueva_y, Objeto.ROBOT)) {
-            actualizarPosicion(nueva_x, nueva_y);
+        // Intentar solo eje Y
+        if (validarMovimientoPasoAPaso(getX(), getY(), getX(), destinoY, tablero)) {
+            actualizarPosicion(getX(), destinoY);
         }
+    }
+
+    private int[] calcularPasosHaciaJugador(Jugador jugador) {
+        int dx = Integer.compare(jugador.getX(), getX());
+        int dy = Integer.compare(jugador.getY(), getY());
+        return new int[]{dx, dy}; // Sólo 1 paso en cada eje como máximo
     }
 }

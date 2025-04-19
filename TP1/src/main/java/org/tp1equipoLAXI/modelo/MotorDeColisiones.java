@@ -22,12 +22,20 @@ public class MotorDeColisiones {
         return false; // No hay colisión
     }
 
+    public boolean hayColisionEntreIncendioYUnRobot(Robot robot, Incendio[] incendios) {
+        for (Incendio incendio : incendios) {
+            if (incendio.getX() == robot.getX() && incendio.getY() == robot.getY()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+
     public boolean hayColisionEntreIncendioYRobot(Robot[] robots, Incendio[] incendios) {
         for (Robot robot : robots) {
-            for (Incendio incendio : incendios) {
-                if (robot.getPosicion().equals(incendio.getPosicion())) {
-                    return true; // Colisión detectada
-                }
+            if (hayColisionEntreIncendioYUnRobot(robot, incendios)) {
+                return true; // Colisión detectada
             }
         }
         return false; // No hay colisión
