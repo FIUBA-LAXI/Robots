@@ -1,8 +1,13 @@
 package org.tp1equipoLAXI.modelo;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import static org.tp1equipoLAXI.logica.ValidadorDeMovimiento.validarMovimientoPasoAPaso;
+
 public class RobotX2 extends Robot{
-    public RobotX2(int posicionX, int posicionY) {
-        super(posicionX, posicionY);
+    public RobotX2(int x, int y) {
+        super(x, y);
     }
 
     @Override
@@ -12,19 +17,19 @@ public class RobotX2 extends Robot{
         int destinoY = getY() + pasos[1];
 
         // Intentar el movimiento ideal
-        if (validarMovimientoPasoAPaso(getX(), getY(), destinoX, destinoY, tablero)) {
+        if (validarMovimientoPasoAPaso(tablero, getX(), getY(), destinoX, destinoY)) {
             actualizarPosicion(destinoX, destinoY);
             return;
         }
 
         // Intentar eje X solo
-        if (validarMovimientoPasoAPaso(getX(), getY(), destinoX, getY(), tablero)) {
+        if (validarMovimientoPasoAPaso(tablero, getX(), getY(), destinoX, getY())) {
             actualizarPosicion(destinoX, getY());
             return;
         }
 
         // Intentar eje Y solo
-        if (validarMovimientoPasoAPaso(getX(), getY(), getX(), destinoY, tablero)) {
+        if (validarMovimientoPasoAPaso(tablero, getX(), getY(), getX(), destinoY)) {
             actualizarPosicion(getX(), destinoY);
         }
     }
@@ -40,5 +45,27 @@ public class RobotX2 extends Robot{
         int pasosY = (distanciaY >= 2) ? 2 * dy : dy;
 
         return new int[]{pasosX, pasosY};
+    }
+
+    @Override
+    public List<int[]> obtenerPosicionesAlcanzables(Tablero tablero) {
+        List<int[]> posiciones = new ArrayList<>();
+
+        int[] posiblesSaltos = {-2, -1, 0, 1, 2};
+
+        for (int dx : posiblesSaltos) {
+            for (int dy : posiblesSaltos) {
+                if (dx == 0 && dy == 0) continue; // no quedarse en el lugar
+
+                int nuevaX = getX() + dx;
+                int nuevaY = getY() + dy;
+
+                if (validarMovimientoPasoAPaso(tablero, getX(), getY(), nuevaX, nuevaY)) {
+                        posiciones.add(new int[]{nuevaX, nuevaY});
+                }
+            }
+        }
+
+        return posiciones;
     }
 }

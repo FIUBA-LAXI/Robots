@@ -1,14 +1,12 @@
 package org.tp1equipoLAXI.modelo;
 
-import java.awt.*;
-
 public class Posicion {
     private int x;
     private int y;
 
-    public Posicion(int posicion_x, int posicion_y) {
-        this.x = posicion_x;
-        this.y = posicion_y;
+    public Posicion(int x, int y) {
+        this.x = x;
+        this.y = y;
     }
 
     public int getX() {
@@ -19,12 +17,16 @@ public class Posicion {
         return y;
     }
 
-    public Point getPosicion() {
-        return new Point(x, y);
+    public Posicion getPosicion() {
+        return this;
     }
 
-    public void actualizarPosicion(int nueva_x, int nueva_y) {
-        this.x = nueva_x;
-        this.y = nueva_y;
+    public void actualizarPosicion(int nuevaX, int nuevaY) {
+        this.x = nuevaX;
+        this.y = nuevaY;
+    }
+
+    public boolean esIgualA(Posicion otra) {
+        return this.x == otra.getX() && this.y == otra.getY();
     }
 }

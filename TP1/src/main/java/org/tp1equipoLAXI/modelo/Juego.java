@@ -1,7 +1,12 @@
 package org.tp1equipoLAXI.modelo;
 
-import java.awt.*;
+import org.tp1equipoLAXI.logica.MotorDeColisiones;
+import org.tp1equipoLAXI.logica.ValidadorDeMovimiento;
+import org.tp1equipoLAXI.logica.GeneradorDeEntidades;
 
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 /*
  * Clase principal que orquesta la lógica del juego.
  * Administra el estado general: tablero, jugador, robots, nivel, y recursos recolectados.
@@ -12,68 +17,125 @@ import java.awt.*;
 public class Juego {
     private Tablero tablero;
     private Jugador jugador;
-    private Robot[] robots;
+    private ArrayList<Robot> robots;
     private int nivelActual;
     private int recursosRecolectados;
+    private final MotorDeColisiones motor;
+    private final GeneradorDeEntidades generadorDeEntidades;
 
-    public Juego(int filas, int columnas, int numRobots, int nivelActual) {
-        this.tablero = new Tablero(filas, columnas, 4);
-        Point centro = tablero.obtenerCentro();
-        this.jugador = new Jugador(centro.x, centro.y); // Posición inicial del jugador
-        this.robots = new Robot[numRobots]; // Ejemplo: 5 robots
-        this.nivelActual = nivelActual;
+    //Agregar 4 recolectables
+    public Juego(int filas, int columnas, int numRobots) {
+        this.tablero = new Tablero(filas, columnas);
+        this.motor = new MotorDeColisiones();
+        this.generadorDeEntidades = new GeneradorDeEntidades(filas, columnas);
+        int[] centro = tablero.obtenerCentro();
+        this.jugador = new Jugador(centro[0], centro[1]); // Posición inicial del jugador
+        this.robots = (ArrayList<Robot>) generadorDeEntidades.generarRobots(numRobots, jugador); // Ejemplo: 5 robots
+        this.nivelActual = 0;
         this.recursosRecolectados = 0;
+
+        tablero.agregarRecolectables(generadorDeEntidades.generarRecolectables(4, jugador, robots, tablero.getIncendios()));
     }
 
-    public void iniciarJuego() {
-        tablero.inicializarRecolectables(); //hay q pasarlo a public mepa
-    }
+    public void procesarTurno(Direccion direccionJugador, int numRobots) {
+        jugador.moverJugador(direccionJugador, tablero);
 
-    public void procesarTurno() {
-        // Lógica para procesar cada turno del juego
-        // jugador.moverJugador(direccion, tablero); //q direccion iria? osea como la recibo??
-        // Mover los robots (después de que el jugador se movió)
+        recolectarRecursos();
+
+        //Avanzar nivel si ya se recolectaron todos los recursos
+        if (tablero.getRecolectables().isEmpty()) {
+            avanzarNivel(numRobots);
+        }
+
         for (Robot robot : robots) {
             robot.moverHaciaJugador(jugador, tablero);
         }
         // Jugador chocó con un robot?
-        if (tablero.motor.hayColisionEntreJugadorYRobot(jugador, robots)) {
+        if (motor.hayColisionEntreJugadorYRobot(jugador, robots)) {
             // Si hay colisión, el jugador pierde o el juego reinicia
-            reiniciarJuego();
-            return; //????
+            reiniciarJuego(numRobots);
+            return;
         }
-        // Recolectar si el jugador pisa un recurso VER SI ESTO PUEDE SER UN METODO DEL JUGADOR
-        for (Recolectable diamante : tablero.getRecolectables()) {
-            if (diamante != null && diamante.getX() == jugador.getX() && diamante.getY() == jugador.getY()) {
-                jugador.aumentarPuntos(10); // ver cuanto va a valer el diamante
+
+        //Revisar colision Jugador - Incendios
+        if (motor.hayColisionEntreJugadorYIncendio(jugador, tablero.getIncendios())) {
+            // Si hay colisión, el jugador pierde o el juego reinicia
+            reiniciarJuego(numRobots);
+            return;
+        }
+
+        //Resolver colisiones entre robots puede generar incendios
+        if (motor.hayColisionEntreRobots(robots)) {
+            resolverColisionesEntreRobots(); //Ver de mejorar. Se recorre robots dos veces cuando se podria hacer en una
+        }
+
+        //Verificamos robots que pisan incendios
+        if (motor.hayColisionEntreCualquierRobotYIncendio(robots, tablero.getIncendios()))  {
+            eliminarRobotsSobreIncendios();
+        }
+    }
+
+    private void recolectarRecursos() {
+        Iterator<Recolectable> it = tablero.getRecolectables().iterator();
+        while (it.hasNext()) {
+            Recolectable r = it.next();
+            if (jugador.getPosicion().esIgualA(r.getPosicion())) {
+                jugador.aumentarPuntos(10);
                 recursosRecolectados++;
-                // Eliminar el recolectable ????????
+                it.remove(); // elimina el recolectable del tablero
             }
-            // Jugador chocó con un incendio?
-            if (tablero.motor.hayColisionEntreIncendioYJugador(jugador, tablero.getIncendios())) {
-                reiniciarJuego();
-            }
-
-            // robot vs robot?
-            if (tablero.motor.hayColisionEntreRobots(robots)) {
-                // hay q poner el incendio. algo asi como ¿crearIncendio?
-            }
-
-            // Si pasa esto, avanzo el nivel
-            if (recursosRecolectados >= tablero.getRecolectables().length) {
-                avanzarNivel();
-            }
-
         }
-
     }
 
-    public void avanzarNivel() {
-        // Lógica para avanzar al siguiente nivel
+    private void resolverColisionesEntreRobots() {
+        List<Robot> robotsMuertos = new ArrayList<>();
+        for (int i = 0; i < robots.size(); i++) {
+            for (int j = i + 1; j < robots.size(); j++) {
+                if (robots.get(i).getPosicion().esIgualA(robots.get(j).getPosicion())) {
+                    // Agregar incendio en esa posición
+                    tablero.agregarIncendio(new Incendio(robots.get(i).getX(), robots.get(i).getY()));
+                    robotsMuertos.add(robots.get(i));
+                    robotsMuertos.add(robots.get(j));
+                }
+            }
+        }
+        robots.removeAll(robotsMuertos);
     }
 
-    public void reiniciarJuego() {
-        // Lógica para reiniciar el juego
-        // consultar: que se reinicie el juego implica que el jugador tenga q volver seleccionar el tablero y todo eso, o simplemente usamos el mismo tablero y reiniciamos todos los puntos obtenidos y etc?
+    private void eliminarRobotsSobreIncendios() {
+        List<Robot> muertosPorFuego = new ArrayList<>();
+        for (Robot robot : robots) {
+            if (motor.hayColisionEntreRobotYIncendio(robot, tablero.getIncendios())) {
+                muertosPorFuego.add(robot);
+            }
+        }
+        robots.removeAll(muertosPorFuego);
     }
+
+    public void avanzarNivel(int numRobots) {
+        nivelActual++;
+        recursosRecolectados = 0;
+        jugador.aumentarUsosTeletransportacion();
+
+        // Se puede resetear el tablero o mantenerlo
+        this.tablero = new Tablero(tablero.getFilas(), tablero.getColumnas());
+        this.robots.clear();
+        this.robots = (ArrayList<Robot>) generadorDeEntidades.generarRobots(numRobots, jugador); // Aumentar dificultad con el nivel
+
+        int[] centro = tablero.obtenerCentro();
+        jugador.actualizarPosicion(centro[0], centro[1]);
+
+        tablero.agregarRecolectables(generadorDeEntidades.generarRecolectables(4, jugador, robots, tablero.getIncendios()));
+    }
+
+    public void reiniciarJuego(int numRobots) {
+        this.nivelActual = 1;
+        this.recursosRecolectados = 0;
+        int[] centro = tablero.obtenerCentro();
+        jugador = new Jugador(centro[0], centro[1]);
+        robots.clear();
+        this.robots = (ArrayList<Robot>) generadorDeEntidades.generarRobots(numRobots, jugador); // cantidad inicial
+        tablero.agregarRecolectables(generadorDeEntidades.generarRecolectables(4, jugador, robots, tablero.getIncendios()));
+    }
+    // consultar: que se reinicie el juego implica que el jugador tenga q volver seleccionar el tablero y todo eso, o simplemente usamos el mismo tablero y reiniciamos todos los puntos obtenidos y etc?
 }

@@ -1,5 +1,8 @@
 package org.tp1equipoLAXI.modelo;
 
+import org.tp1equipoLAXI.logica.ValidadorDeMovimiento;
+import java.util.List;
+
 /*
  * Representa al jugador dentro del juego.
  * Tiene una posición actual en el tablero y una cantidad de usos de teletransportación segura.
@@ -33,14 +36,20 @@ public class Jugador extends Posicion{
         usosTeletransportacionSegura++;
     }
 
-    public void teletransportarAleatorio(Tablero tablero) {
-        int filaAleatoria = (int) (Math.random() * tablero.getFilas());
-        int columnaAleatoria = (int) (Math.random() * tablero.getColumnas());
-        actualizarPosicion(filaAleatoria, columnaAleatoria);
+    public void teletransportarAleatorio(Tablero tablero, ValidadorDeMovimiento validador) {
+        int nuevaX, nuevaY;
+        do {
+            nuevaX = (int) (Math.random() * tablero.getFilas());
+            nuevaY = (int) (Math.random() * tablero.getColumnas());
+        } while (!ValidadorDeMovimiento.validarMovimiento(tablero, nuevaX, nuevaY, Objeto.JUGADOR));
+        actualizarPosicion(nuevaX, nuevaY);
     }
-    public boolean teletransportarSegura(int posicion_x, int posicion_y, Tablero tablero) {
-        if (usosTeletransportacionSegura > 0 && tablero.validarMovimiento(posicion_x, posicion_y, Objeto.JUGADOR)) {
-            actualizarPosicion(posicion_x, posicion_y);
+    public boolean teletransportarSegura(int x, int y, Tablero tablero, ValidadorDeMovimiento validador, List<Robot> robots) {
+        boolean dentroDelTablero = ValidadorDeMovimiento.validarMovimiento(tablero, x, y, Objeto.JUGADOR);
+        boolean segura = validador.esTeletransportacionSegura(x, y, robots, tablero);
+
+        if (usosTeletransportacionSegura > 0 && dentroDelTablero && segura) {
+            actualizarPosicion(x, y);
             usosTeletransportacionSegura--;
             return true;
         }
@@ -48,40 +57,40 @@ public class Jugador extends Posicion{
     }
 
     public void moverJugador(Direccion direccion, Tablero tablero) {
-        int nueva_x = getX();
-        int nueva_y = getY();
+        int x = getX();
+        int y = getY();
         switch (direccion) {
             case ARRIBA:
-                nueva_y++;
+                y++;
                 break;
             case ABAJO:
-                nueva_y--;
+                y--;
                 break;
             case IZQUIERDA:
-                nueva_x--;
+                x--;
                 break;
             case DERECHA:
-                nueva_x++;
+                x++;
                 break;
             case DIAGONAL_ARRIBA_IZQUIERDA:
-                nueva_x--;
-                nueva_y++;
+                x--;
+                y++;
                 break;
             case DIAGONAL_ARRIBA_DERECHA:
-                nueva_x++;
-                nueva_y++;
+                x++;
+                y++;
                 break;
             case DIAGONAL_ABAJO_IZQUIERDA:
-                nueva_x--;
-                nueva_y--;
+                x--;
+                y--;
                 break;
             case DIAGONAL_ABAJO_DERECHA:
-                nueva_x++;
-                nueva_y--;
+                x++;
+                y--;
                 break;
         }
-        if (tablero.validarMovimiento(nueva_x, nueva_y, Objeto.JUGADOR)) {
-            actualizarPosicion(nueva_x, nueva_y);
+        if (ValidadorDeMovimiento.validarMovimiento(tablero, x, y, Objeto.JUGADOR)) {
+            actualizarPosicion(x, y);
         }
     }
 }
