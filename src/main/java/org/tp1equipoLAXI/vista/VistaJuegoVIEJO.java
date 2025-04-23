@@ -4,7 +4,6 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.image.Image;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
@@ -12,12 +11,12 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import org.tp1equipoLAXI.modelo.*;
 
-public class VistaJuego {
+public class VistaJuegoVIEJO {
     private GridPane grilla;
     private Label recursosLabel;
     private Juego juego;
 
-    public VistaJuego(Juego juego) {
+    public VistaJuegoVIEJO(Juego juego) {
         this.juego = juego;
     }
 

@@ -23,6 +23,7 @@ public class Juego {
     private int recursosRecolectados;
     private final MotorDeColisiones motor;
     private final GeneradorDeEntidades generadorDeEntidades;
+    private final ValidadorDeMovimiento validadorDeMovimiento;
 
     //Agregar 4 recolectables
     public Juego(int filas, int columnas, int numRobotsInicial) {
@@ -34,9 +35,12 @@ public class Juego {
         this.jugador = new Jugador(centro[0], centro[1]); // Posición inicial del jugador
         this.nivelActual = 0;
         this.recursosRecolectados = 0;
+
         this.robots = (ArrayList<Robot>) generadorDeEntidades.generarRobots(numRobotsInicial, jugador, nivelActual); // Ejemplo: 5 robots
 
         tablero.agregarRecolectables(generadorDeEntidades.generarRecolectables(4, jugador, robots, tablero.getIncendios()));
+
+        this.validadorDeMovimiento = new ValidadorDeMovimiento();
     }
 
     public Tablero getTablero() {
@@ -51,8 +55,16 @@ public class Juego {
         return robots;
     }
 
+    public int getNivelActual() {
+        return nivelActual;
+    }
+
     public int getRecursosRecolectados() {
         return recursosRecolectados;
+    }
+
+    public ValidadorDeMovimiento getValidadorDeMovimiento() {
+        return validadorDeMovimiento;
     }
 
     public void aumentarRecursosRecolectados() {
