@@ -1,7 +1,7 @@
 package org.tp1equipoLAXI.controlador;
+
 import org.tp1equipoLAXI.modelo.Juego;
 import org.tp1equipoLAXI.vista.Vista;
-
 
 public class Controlador {
     private final Juego juego;
@@ -12,12 +12,19 @@ public class Controlador {
         this.vista = vista;
     }
 
-//    public void teleportSafe(){
-//        juego.getJugador().teletransportarSegura();
-//        vista.update();
-//    }
-    public void teleportRandom(){
-        juego.getJugador().teletransportarAleatorio(juego.getTablero() , juego.getValidadorDeMovimiento());
-        vista.vistaActualizar(juego);
+    public void teleportRandom() {
+        juego.getJugador().teletransportarAleatorio(juego.getTablero(), juego.getValidadorDeMovimiento());    // o como hayas definido
+        vista.actualizar(juego);
     }
+
+//    public void teleportSafe() {
+//        juego.getJugador().teletransportarSegura(); esto no anda
+//        vista.actualizar(juego);
+//    }
+
+    public void saltearTurno() {
+        juego.procesarTurno(null);
+        vista.actualizar(juego);
+    }
+    // métodos para mover con teclado, etc.
 }
