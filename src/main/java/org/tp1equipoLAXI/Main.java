@@ -10,7 +10,7 @@ public class Main extends Application {
     public void start(Stage primaryStage) {
         System.out.println("Arrancó el juego!");
         Juego juego = new Juego(10, 10, 5);
-        juego.iniciarJuego();
+        //juego.iniciarJuego();
 
         VistaJuego vista = new VistaJuego(juego);
         vista.mostrar(primaryStage);
