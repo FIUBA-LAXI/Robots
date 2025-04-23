@@ -11,18 +11,27 @@ public class GeneradorDeEntidades extends GeneradorDePosiciones {
         super(filas, columnas);
     }
 
-    public List<Robot> generarRobots(int cantidad, Jugador jugador) {
+    public List<Robot> generarRobots(int cantidad, Jugador jugador, int nivel) {
         List<Robot> robots = new ArrayList<>();
 
-        while (robots.size() < cantidad) {
+        // Calcular proporción de dificultad: va del 0.2 (20%) al 0.8 (80%) según el nivel
+        double proporcionX2 = Math.min(0.2 + (nivel * 0.1), 0.8); // se va acercando a 80%
+        int cantidadX2 = (int) (cantidad * proporcionX2);
+        int cantidadX1 = cantidad - cantidadX2;
+
+        for (int i = 0; i < cantidadX2; i++) {
             int[] pos = generarConDistanciaMinima(new int[][] { { jugador.getX(), jugador.getY() } }, 3);
-            Robot nuevoRobot = (robots.size() % 2 == 0)
-                    ? new RobotX1(pos[0], pos[1])
-                    : new RobotX2(pos[0], pos[1]);
-            robots.add(nuevoRobot);
+            robots.add(new RobotX2(pos[0], pos[1]));
         }
+
+        for (int i = 0; i < cantidadX1; i++) {
+            int[] pos = generarConDistanciaMinima(new int[][] { { jugador.getX(), jugador.getY() } }, 3);
+            robots.add(new RobotX1(pos[0], pos[1]));
+        }
+
         return robots;
     }
+
 
     public List<Recolectable> generarRecolectables(int cantidad, Jugador jugador, List<Robot> robots, List<Incendio> incendios) {
         List<Recolectable> recolectables = new ArrayList<>();

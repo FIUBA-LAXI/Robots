@@ -11,11 +11,13 @@ import java.util.List;
  * Recolecta recursos al pisar celdas que los contengan.
  */
 public class Jugador extends Posicion{
+    private boolean muerto;
     private int puntaje;
     private int usosTeletransportacionSegura;
 
-    public Jugador(int posicion_x, int posicion_y) {
-        super(posicion_x, posicion_y);
+    public Jugador(int x, int y) {
+        super(x, y);
+        this.muerto = false;
         puntaje = 0;
         usosTeletransportacionSegura = 3;
     }
@@ -92,5 +94,13 @@ public class Jugador extends Posicion{
         if (ValidadorDeMovimiento.validarMovimiento(tablero, x, y, Objeto.JUGADOR)) {
             actualizarPosicion(x, y);
         }
+    }
+
+    public boolean isMuerto() {
+        return muerto;
+    }
+
+    public void setMuerto(boolean muerto) {
+        this.muerto = muerto;
     }
 }

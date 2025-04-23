@@ -34,6 +34,14 @@ public class MotorDeColisiones {
         return incendios.stream().anyMatch(incendio -> jugador.getPosicion().esIgualA(incendio.getPosicion()));
     }
 
+    public void resolverColisionEntreJugadorYIncendio(Jugador jugador, List<Incendio> incendios) {
+        for (Incendio incendio : incendios) {
+            if (jugador.getPosicion().esIgualA(incendio.getPosicion())) {
+                incendio.interactuar(null, jugador); // Pasar null como juego ya que no se usa en la implementación actual
+            }
+        }
+    }
+
     public boolean hayColisionEntreJugadorYRecolectable(Jugador jugador, List<Recolectable> recolectables) {
         return recolectables.stream().anyMatch(recolectable -> jugador.getPosicion().esIgualA(recolectable.getPosicion()));
     }} //NO SE POR QUE EL INTELLIJ ME MARCA ERROR CON UN SOLO }

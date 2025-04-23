@@ -17,6 +17,7 @@ import java.util.List;
 public class Juego {
     private Tablero tablero;
     private Jugador jugador;
+    private final int numRobotsInicial;
     private ArrayList<Robot> robots;
     private int nivelActual;
     private int recursosRecolectados;
@@ -24,44 +25,67 @@ public class Juego {
     private final GeneradorDeEntidades generadorDeEntidades;
 
     //Agregar 4 recolectables
-    public Juego(int filas, int columnas, int numRobots) {
+    public Juego(int filas, int columnas, int numRobotsInicial) {
         this.tablero = new Tablero(filas, columnas);
+        this.numRobotsInicial = numRobotsInicial;
         this.motor = new MotorDeColisiones();
         this.generadorDeEntidades = new GeneradorDeEntidades(filas, columnas);
         int[] centro = tablero.obtenerCentro();
         this.jugador = new Jugador(centro[0], centro[1]); // Posición inicial del jugador
-        this.robots = (ArrayList<Robot>) generadorDeEntidades.generarRobots(numRobots, jugador); // Ejemplo: 5 robots
         this.nivelActual = 0;
         this.recursosRecolectados = 0;
+        this.robots = (ArrayList<Robot>) generadorDeEntidades.generarRobots(numRobotsInicial, jugador, nivelActual); // Ejemplo: 5 robots
 
         tablero.agregarRecolectables(generadorDeEntidades.generarRecolectables(4, jugador, robots, tablero.getIncendios()));
     }
 
-    public void procesarTurno(Direccion direccionJugador, int numRobots) {
+    public Tablero getTablero() {
+        return tablero;
+    }
+
+    public Jugador getJugador() {
+        return jugador;
+    }
+
+    public List<Robot> getRobots() {
+        return robots;
+    }
+
+    public int getRecursosRecolectados() {
+        return recursosRecolectados;
+    }
+
+    public void aumentarRecursosRecolectados() {
+        this.recursosRecolectados ++;
+    }
+
+    public boolean perdio() {
+        // Jugador chocó con un robot?
+        if (motor.hayColisionEntreJugadorYRobot(jugador, robots)) {
+            return true;
+        }
+
+        motor.resolverColisionEntreJugadorYIncendio(jugador, tablero.getIncendios());
+        return jugador.isMuerto();
+    }
+
+    public void procesarTurno(Direccion direccionJugador) {
         jugador.moverJugador(direccionJugador, tablero);
 
         recolectarRecursos();
 
         //Avanzar nivel si ya se recolectaron todos los recursos
         if (tablero.getRecolectables().isEmpty()) {
-            avanzarNivel(numRobots);
+            avanzarNivel();
         }
 
         for (Robot robot : robots) {
             robot.moverHaciaJugador(jugador, tablero);
         }
-        // Jugador chocó con un robot?
-        if (motor.hayColisionEntreJugadorYRobot(jugador, robots)) {
-            // Si hay colisión, el jugador pierde o el juego reinicia
-            reiniciarJuego(numRobots);
-            return;
-        }
 
-        //Revisar colision Jugador - Incendios
-        if (motor.hayColisionEntreJugadorYIncendio(jugador, tablero.getIncendios())) {
-            // Si hay colisión, el jugador pierde o el juego reinicia
-            reiniciarJuego(numRobots);
-            return;
+        //chequeo si perdio el jugador
+        if (perdio()) {
+            reiniciarJuego();
         }
 
         //Resolver colisiones entre robots puede generar incendios
@@ -80,8 +104,7 @@ public class Juego {
         while (it.hasNext()) {
             Recolectable r = it.next();
             if (jugador.getPosicion().esIgualA(r.getPosicion())) {
-                jugador.aumentarPuntos(10);
-                recursosRecolectados++;
+                r.interactuar(this, jugador); // Interactuamos con el recolectable
                 it.remove(); // elimina el recolectable del tablero
             }
         }
@@ -112,7 +135,7 @@ public class Juego {
         robots.removeAll(muertosPorFuego);
     }
 
-    public void avanzarNivel(int numRobots) {
+    public void avanzarNivel() {
         nivelActual++;
         recursosRecolectados = 0;
         jugador.aumentarUsosTeletransportacion();
@@ -120,7 +143,8 @@ public class Juego {
         // Se puede resetear el tablero o mantenerlo
         this.tablero = new Tablero(tablero.getFilas(), tablero.getColumnas());
         this.robots.clear();
-        this.robots = (ArrayList<Robot>) generadorDeEntidades.generarRobots(numRobots, jugador); // Aumentar dificultad con el nivel
+        int numRobots = calcularCantidadDeRobots(tablero.getFilas(), tablero.getColumnas());
+        this.robots = (ArrayList<Robot>) generadorDeEntidades.generarRobots(numRobots, jugador, nivelActual); // Aumentar dificultad con el nivel
 
         int[] centro = tablero.obtenerCentro();
         jugador.actualizarPosicion(centro[0], centro[1]);
@@ -128,13 +152,26 @@ public class Juego {
         tablero.agregarRecolectables(generadorDeEntidades.generarRecolectables(4, jugador, robots, tablero.getIncendios()));
     }
 
-    public void reiniciarJuego(int numRobots) {
-        this.nivelActual = 1;
+    private int calcularCantidadDeRobots(int filas, int columnas) {
+        int totalCeldas = filas * columnas;
+
+        // Limitar al 30% de ocupación como máximo
+        int maxRobots = (int) (totalCeldas * 0.3);
+
+        // Fórmula de crecimiento: robotsBase + nivel * 2
+        int cantidadCalculada = 5 + nivelActual * 2;
+
+        return Math.min(cantidadCalculada, maxRobots);
+    }
+
+
+    public void reiniciarJuego() {
+        this.nivelActual = 0;
         this.recursosRecolectados = 0;
         int[] centro = tablero.obtenerCentro();
         jugador = new Jugador(centro[0], centro[1]);
         robots.clear();
-        this.robots = (ArrayList<Robot>) generadorDeEntidades.generarRobots(numRobots, jugador); // cantidad inicial
+        this.robots = (ArrayList<Robot>) generadorDeEntidades.generarRobots(numRobotsInicial, jugador, 0);
         tablero.agregarRecolectables(generadorDeEntidades.generarRecolectables(4, jugador, robots, tablero.getIncendios()));
     }
     // consultar: que se reinicie el juego implica que el jugador tenga q volver seleccionar el tablero y todo eso, o simplemente usamos el mismo tablero y reiniciamos todos los puntos obtenidos y etc?
