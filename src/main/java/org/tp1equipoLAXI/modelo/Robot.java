@@ -10,9 +10,15 @@ import java.util.List;
  * implementados mediante polimorfismo.
  */
 public abstract class Robot extends Posicion {
+    private static int velocidad;
 
-    public Robot(int x, int y) {
+    public Robot(int x, int y, int velocidad) {
         super(x, y);
+        Robot.velocidad = velocidad;
+    }
+
+    public int getVelocidad() {
+        return velocidad;
     }
 
     public abstract void moverHaciaJugador(Jugador jugador, Tablero tablero);

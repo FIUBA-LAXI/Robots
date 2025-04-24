@@ -7,7 +7,7 @@ import static org.tp1equipoLAXI.logica.ValidadorDeMovimiento.validarMovimientoPa
 
 public class RobotX2 extends Robot{
     public RobotX2(int x, int y) {
-        super(x, y);
+        super(x, y, 2);
     }
 
     @Override
