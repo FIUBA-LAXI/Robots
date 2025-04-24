@@ -83,6 +83,10 @@ public class VistaTablero {
                     celda.setBackground(Background.EMPTY);
     }
 
+    public boolean getModoTeleportSafe() {
+        return modoTeleportSafe;
+    }
+
     public void setClickListener(OnCeldaClickListener listener) {
         this.clickListener = listener;
     }

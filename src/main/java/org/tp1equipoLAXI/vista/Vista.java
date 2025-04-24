@@ -63,4 +63,8 @@ public class Vista {
     public void setModoTeleportSafe(boolean modo) {
         tablero.setModoTeleportSafe(modo);
     }
+
+    public boolean getModoTeleportSafe() {
+        return tablero.getModoTeleportSafe();
+    }
 }

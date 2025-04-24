@@ -30,6 +30,7 @@ public class Controlador {
                     vista.setModoTeleportSafe(false);
                 } else {
                     // Si funciona, actualizamos y salimos del modo
+                    juego.procesarTurno(null);
                     vista.actualizar(juego);
                     vista.setModoTeleportSafe(false);
                 }
@@ -38,14 +39,23 @@ public class Controlador {
     }
 
     public void teleportRandom() {
+        if (vista.getModoTeleportSafe()) {
+            vista.setModoTeleportSafe(false);
+            return;
+        }
         juego.getJugador().teletransportarAleatorio(
                 juego.getTablero(),
                 juego.getValidadorDeMovimiento()
         );
+        juego.procesarTurno(null);
         vista.actualizar(juego);
     }
 
     public void teleportSafe() {
+        if (vista.getModoTeleportSafe()) {
+            vista.setModoTeleportSafe(false);
+            return;
+        }
         if (juego.getJugador().getUsosTeletransportacionSegura() == 0) {
             vista.mostrarError("No tiene usos de teletransportación segura.");
             return;
@@ -54,6 +64,10 @@ public class Controlador {
     }
 
     public void saltearTurno() {
+        if (vista.getModoTeleportSafe()) {
+            vista.setModoTeleportSafe(false);
+            return;
+        }
         juego.procesarTurno(null);
         vista.actualizar(juego);
     }
