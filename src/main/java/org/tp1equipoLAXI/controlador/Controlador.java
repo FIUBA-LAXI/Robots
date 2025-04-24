@@ -2,6 +2,7 @@ package org.tp1equipoLAXI.controlador;
 
 import org.tp1equipoLAXI.modelo.Juego;
 import org.tp1equipoLAXI.vista.Vista;
+import org.tp1equipoLAXI.vista.OnCeldaClickListener;
 
 public class Controlador {
     private final Juego juego;
@@ -10,21 +11,53 @@ public class Controlador {
     public Controlador(Juego juego, Vista vista) {
         this.juego = juego;
         this.vista = vista;
+
+        // Suscribimos el listener de celda click para teleport seguro
+        vista.setOnCeldaClickListener(new OnCeldaClickListener() {
+            @Override
+            public void onCeldaClick(int x, int y) {
+                // Intentamos teletransportar
+                boolean ok = juego.getJugador().teletransportarSegura(
+                        x, y,
+                        juego.getTablero(),
+                        juego.getValidadorDeMovimiento(),
+                        juego.getRobots()
+                );
+
+                if (!ok) {
+                    // Si falla, mostramos error y dejamos el modo activo
+                    vista.mostrarError("Esa posición no es segura. Elija otra.");
+                    vista.setModoTeleportSafe(false);
+                } else {
+                    // Si funciona, actualizamos y salimos del modo
+                    vista.actualizar(juego);
+                    vista.setModoTeleportSafe(false);
+                }
+            }
+        });
     }
 
     public void teleportRandom() {
-        juego.getJugador().teletransportarAleatorio(juego.getTablero(), juego.getValidadorDeMovimiento());    // o como hayas definido
+        juego.getJugador().teletransportarAleatorio(
+                juego.getTablero(),
+                juego.getValidadorDeMovimiento()
+        );
         vista.actualizar(juego);
     }
 
-//    public void teleportSafe() {
-//        juego.getJugador().teletransportarSegura(); esto no anda
-//        vista.actualizar(juego);
-//    }
+    public void teleportSafe() {
+        if (juego.getJugador().getUsosTeletransportacionSegura() == 0) {
+            vista.mostrarError("No tiene usos de teletransportación segura.");
+            return;
+        }
+        vista.setCeldaSeleccionada(null);
+        vista.setModoTeleportSafe(true);
+    }
 
     public void saltearTurno() {
         juego.procesarTurno(null);
         vista.actualizar(juego);
     }
-    // métodos para mover con teclado, etc.
+
+    // Métodos para mover con teclado u otros eventos...
 }

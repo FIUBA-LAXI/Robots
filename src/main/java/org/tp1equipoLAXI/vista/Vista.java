@@ -1,11 +1,15 @@
 package org.tp1equipoLAXI.vista;
 
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import org.tp1equipoLAXI.controlador.Controlador;
 import org.tp1equipoLAXI.modelo.*;
@@ -20,9 +24,17 @@ public class Vista {
     private final Label levelLabel;
     private final BorderPane root;
     private StackPane[][] celdas;
+    private int[] celdaSeleccionada = null;
+    private boolean modoTeleportSafe = false;
+
+    private OnCeldaClickListener celdaClickListener;
+
+    /** Permite al Controlador suscribirse al click sobre celdas */
+    public void setOnCeldaClickListener(OnCeldaClickListener listener) {
+        this.celdaClickListener = listener;
+    }
 
     public Vista(Stage escenario, Juego juego) {
-
         // Root
         root = new BorderPane();
 
@@ -61,6 +73,29 @@ public class Vista {
             for (int x = 0; x < columnas; x++) {
                 StackPane celda = new StackPane();
                 celda.setStyle("-fx-border-color: #000000; -fx-background-color: #FFFFFF;");
+                final int cx = x, cy = y;  // capturar para el lambda
+                // Hover: solo en modo teleporte seguro
+                celda.setOnMouseEntered(e -> {
+                    if (modoTeleportSafe) {
+                        celda.setBackground(new Background(new BackgroundFill(
+                                Color.rgb(0, 255, 0, 0.3),
+                                CornerRadii.EMPTY,
+                                Insets.EMPTY
+                        )));
+                    }
+                });
+                celda.setOnMouseExited(e -> {
+                    if (modoTeleportSafe) {
+                        celda.setBackground(Background.EMPTY); // vuelve al estilo por defecto
+                    }
+                });
+
+                // Click
+                celda.setOnMouseClicked(e -> {
+                    if (!modoTeleportSafe || celdaClickListener == null) return;
+                    celdaClickListener.onCeldaClick(cx, cy);
+                });
+
                 grilla.add(celda, x, y);
                 celdas[y][x] = celda;
             }
@@ -89,9 +124,10 @@ public class Vista {
     /** Permite al Controlador suscribirse a los botones */
     public void registrarEventos(Controlador controlador) {
         botonTeleporte1.setOnAction(e -> controlador.teleportRandom());
-        //botonTeleporte2.setOnAction(e -> controlador.teleportSafe());
-        //saltearTurno.setOnAction(e -> controlador.saltearTurno());
-        // (y podés abrir focus para teclado si necesitás)
+        botonTeleporte2.setOnAction(e -> {
+            controlador.teleportSafe();
+        });
+        saltearTurno.setOnAction(e -> controlador.saltearTurno());
     }
 
     /** Actualiza la vista según el estado de Juego: limpia la grilla y vuelve a dibujar */
@@ -101,12 +137,19 @@ public class Vista {
         levelLabel.setText("Level: " + juego.getNivelActual());
 
         // Dibujar recolectables
+        // Vaciar:
+        for (int y = 0; y < celdas.length; y++)
+            for (int x = 0; x < celdas[y].length; x++)
+                celdas[y][x].getChildren().clear();
+
+        // Dibujar recolectables, incendios, robots, jugador:
         for (Recolectable r : juego.getTablero().getRecolectables())
             celdas[r.getY()][r.getX()].getChildren().add(VistaElementos.diamante());
 
         // Dibujar incendios
         for (Incendio i : juego.getTablero().getIncendios()) {
             celdas[i.getY()][i.getX()].getChildren().add(VistaElementos.explosion());
+            //celdas[i.getY()][i.getX()].getChildren().add(VistaElementos.incendio());
         }
         // Dibujar robots
         for (Robot robot : juego.getRobots()) {
@@ -120,7 +163,7 @@ public class Vista {
 
     /** Añade el nodo sobre la celda (x,y) */
     private void colocarEnGrilla(int x, int y, Label contenido) {
-        for (javafx.scene.Node node : grilla.getChildren()) {
+        for (Node node : grilla.getChildren()) {
             if (GridPane.getColumnIndex(node) == x && GridPane.getRowIndex(node) == y) {
                 ((StackPane) node).getChildren().add(contenido);
                 return;
@@ -128,7 +171,28 @@ public class Vista {
         }
     }
 
-    public Scene getEscena() {
-        return escena;
+    public void mostrarError(String mensaje) {
+        // Mostrar error en la interfaz gráfica usando un alert
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Error");
+        alert.setHeaderText(null);
+        alert.setContentText(mensaje);
+        alert.showAndWait();
+    }
+
+    /** Despinta cualquier celda que esté pintada como hover */
+    private void limpiarEstilosDeCeldas() {
+        for (int i = 0; i < celdas.length; i++)
+            for (int j = 0; j < celdas[i].length; j++)
+                celdas[i][j].setBackground(Background.EMPTY); // vuelve al estilo por defecto
+    }
+
+    public void setModoTeleportSafe(boolean modo) {
+        this.modoTeleportSafe = modo;
+        if (!modo) limpiarEstilosDeCeldas();
+    }
+
+    public void setCeldaSeleccionada(int[] celdaSeleccionada) {
+        this.celdaSeleccionada = celdaSeleccionada;
     }
 }
