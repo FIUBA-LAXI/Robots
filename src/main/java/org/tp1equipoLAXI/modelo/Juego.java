@@ -150,12 +150,8 @@ public class Juego {
     }
 
     public void avanzarNivel() {
-        for (Recolectable recolectable : tablero.getRecolectables()) {
-            tablero.eliminarRecolectable(recolectable);
-        }
-        for (Incendio incendio : tablero.getIncendios()) {
-            tablero.eliminarIncendio(incendio);
-        }
+        tablero.vaciarRecolectables();
+        tablero.vaciarIncendios();
         nivelActual++;
         recursosRecolectados = 0;
         jugador.aumentarUsosTeletransportacion();
@@ -186,12 +182,8 @@ public class Juego {
 
 
     public void reiniciarJuego() {
-        for (Recolectable recolectable : tablero.getRecolectables()) {
-            tablero.eliminarRecolectable(recolectable);
-        }
-        for (Incendio incendio : tablero.getIncendios()) {
-            tablero.eliminarIncendio(incendio);
-        }
+        tablero.vaciarRecolectables();
+        tablero.vaciarIncendios();
         this.nivelActual = 0;
         this.recursosRecolectados = 0;
         int[] centro = tablero.obtenerCentro();
