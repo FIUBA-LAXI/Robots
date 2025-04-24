@@ -4,6 +4,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
 import org.tp1equipoLAXI.controlador.Controlador;
@@ -21,6 +22,7 @@ public class Vista {
     private StackPane[][] celdas;
 
     public Vista(Stage escenario, Juego juego) {
+
         // Root
         root = new BorderPane();
 
@@ -38,10 +40,26 @@ public class Vista {
         int columnas = juego.getTablero().getColumnas();
         grilla = new GridPane();
         celdas = new StackPane[filas][columnas];
+
+        // Definir tamaño fijo para columnas y filas
+        for (int i = 0; i < columnas; i++) {
+            ColumnConstraints col = new ColumnConstraints(40);
+            col.setPrefWidth(40);
+            col.setMinWidth(40);
+            col.setMaxWidth(40);
+            grilla.getColumnConstraints().add(col);
+        }
+        for (int i = 0; i < filas; i++) {
+            RowConstraints row = new RowConstraints(40);
+            row.setPrefHeight(40);
+            row.setMinHeight(40);
+            row.setMaxHeight(40);
+            grilla.getRowConstraints().add(row);
+        }
+
         for (int y = 0; y < filas; y++) {
             for (int x = 0; x < columnas; x++) {
                 StackPane celda = new StackPane();
-                celda.setPrefSize(40, 40);
                 celda.setStyle("-fx-border-color: #000000; -fx-background-color: #FFFFFF;");
                 grilla.add(celda, x, y);
                 celdas[y][x] = celda;
@@ -61,7 +79,7 @@ public class Vista {
         root.setBottom(bottomBar);
 
         // Construir escena y mostrar
-        escena = new Scene(root, columnas * 40, filas * 40);
+        escena = new Scene(root, columnas * 40, filas * 40 + 80);
         escenario.setTitle("Juego Robots");
         escenario.setResizable(false);
         escenario.setScene(escena);
@@ -82,26 +100,22 @@ public class Vista {
         scoreLabel.setText("Score: " + juego.getJugador().getPuntaje());
         levelLabel.setText("Level: " + juego.getNivelActual());
 
-        // Vaciar:
-        for (int y = 0; y < celdas.length; y++)
-            for (int x = 0; x < celdas[y].length; x++)
-                celdas[y][x].getChildren().clear();
-
-        // Dibujar recolectables, incendios, robots, jugador:
+        // Dibujar recolectables
         for (Recolectable r : juego.getTablero().getRecolectables())
-            celdas[r.getY()][r.getX()].getChildren().add(new Label("💎"));
+            celdas[r.getY()][r.getX()].getChildren().add(VistaElementos.diamante());
 
         // Dibujar incendios
         for (Incendio i : juego.getTablero().getIncendios()) {
-            celdas[i.getY()][i.getX()].getChildren().add(new Label("🔥"));
+            celdas[i.getY()][i.getX()].getChildren().add(VistaElementos.explosion());
         }
         // Dibujar robots
         for (Robot robot : juego.getRobots()) {
-            celdas[robot.getY()][robot.getX()].getChildren().add(new Label("🤖"));
+            ImageView robotSprite = (robot.getTipo() == 1) ? VistaElementos.robot1() : VistaElementos.robot2();
+            celdas[robot.getY()][robot.getX()].getChildren().add(robotSprite);
         }
         // Dibujar jugador por último
         Jugador j = juego.getJugador();
-        celdas[j.getY()][j.getX()].getChildren().add(new Label("🧍"));
+        celdas[j.getY()][j.getX()].getChildren().add(VistaElementos.jugador());
     }
 
     /** Añade el nodo sobre la celda (x,y) */

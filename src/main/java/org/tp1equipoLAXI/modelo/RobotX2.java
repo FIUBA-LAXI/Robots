@@ -11,6 +11,11 @@ public class RobotX2 extends Robot{
     }
 
     @Override
+    public int getTipo() {
+        return 2;
+    }
+
+    @Override
     public void moverHaciaJugador(Jugador jugador, Tablero tablero) {
         int[] pasos = calcularPasosHaciaJugador(jugador);
         int destinoX = getX() + pasos[0];

@@ -15,6 +15,8 @@ public abstract class Robot extends Posicion {
         super(x, y);
     }
 
+    public abstract int getTipo();
+
     public abstract void moverHaciaJugador(Jugador jugador, Tablero tablero);
 
     public abstract List<int[]> obtenerPosicionesAlcanzables(Tablero tablero);
