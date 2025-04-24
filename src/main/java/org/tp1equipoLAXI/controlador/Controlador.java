@@ -50,7 +50,6 @@ public class Controlador {
             vista.mostrarError("No tiene usos de teletransportación segura.");
             return;
         }
-        vista.setCeldaSeleccionada(null);
         vista.setModoTeleportSafe(true);
     }
 

@@ -12,7 +12,7 @@ public class VistaElementos {
     );
 
     /**
-     * Devuelve una ImageView con el sprite deseado (por índice, de 0 a 15).
+     * Devuelve una ImageView con el sprite deseado (por índice, de 0 a 14).
      */
     private static ImageView getSprite(int index) {
         ImageView view = new ImageView(spriteSheet);
@@ -40,6 +40,6 @@ public class VistaElementos {
     }
 
     public static ImageView diamante() {
-        return getSprite(14); // Último sprite (index 15)
+        return getSprite(14); // Último sprite (index 14)
     }
 }
