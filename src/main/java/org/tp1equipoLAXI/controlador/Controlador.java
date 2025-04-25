@@ -1,5 +1,7 @@
 package org.tp1equipoLAXI.controlador;
 
+import javafx.scene.input.KeyCode;
+import org.tp1equipoLAXI.modelo.Direccion;
 import org.tp1equipoLAXI.modelo.Juego;
 import org.tp1equipoLAXI.vista.Vista;
 import org.tp1equipoLAXI.vista.OnCeldaClickListener;
@@ -34,6 +36,37 @@ public class Controlador {
                     vista.actualizar(juego);
                     vista.setModoTeleportSafe(false);
                 }
+            }
+        });
+
+        // Movimiento con teclado
+        vista.obtenerEscena().setOnKeyPressed(e -> {
+            KeyCode code = e.getCode();
+            switch (code) {
+                case W :
+                    moverJugador(Direccion.ARRIBA);
+                    break;
+                case S:
+                    moverJugador(Direccion.ABAJO);
+                    break;
+                case A:
+                    moverJugador(Direccion.IZQUIERDA);
+                    break;
+                case D:
+                    moverJugador(Direccion.DERECHA);
+                    break;
+                case Q:
+                    moverJugador(Direccion.DIAGONAL_ARRIBA_IZQUIERDA);
+                    break;
+                case E:
+                    moverJugador(Direccion.DIAGONAL_ARRIBA_DERECHA);
+                    break;
+                case Z:
+                    moverJugador(Direccion.DIAGONAL_ABAJO_IZQUIERDA);
+                    break;
+                case C:
+                    moverJugador(Direccion.DIAGONAL_ABAJO_DERECHA);
+                    break;
             }
         });
     }
@@ -72,5 +105,11 @@ public class Controlador {
         vista.actualizar(juego);
     }
 
-    // Métodos para mover con teclado u otros eventos...
+    private void moverJugador(Direccion direccion) {
+        if (vista.getModoTeleportSafe()) return;
+
+        juego.getJugador().moverJugador(direccion, juego.getTablero());
+        juego.procesarTurno(null);
+        vista.actualizar(juego);
+    }
 }

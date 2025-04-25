@@ -65,4 +65,8 @@ public class Vista {
     public boolean getModoTeleportSafe() {
         return tablero.getModoTeleportSafe();
     }
+
+    public Scene obtenerEscena() {
+        return escena;
+    }
 }
