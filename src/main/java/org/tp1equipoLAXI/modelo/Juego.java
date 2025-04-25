@@ -111,6 +111,10 @@ public class Juego {
         if (motor.hayColisionEntreCualquierRobotYIncendio(robots, tablero.getIncendios()))  {
             eliminarRobotsSobreIncendios();
         }
+
+        if (robots.isEmpty()) {
+            avanzarNivel();
+        }
     }
 
     private void recolectarRecursos() {
@@ -149,25 +153,6 @@ public class Juego {
         robots.removeAll(muertosPorFuego);
     }
 
-    public void avanzarNivel() {
-        tablero.vaciarRecolectables();
-        tablero.vaciarIncendios();
-        nivelActual++;
-        recursosRecolectados = 0;
-        jugador.aumentarUsosTeletransportacion();
-
-        // Se puede resetear el tablero o mantenerlo
-        this.tablero = new Tablero(tablero.getFilas(), tablero.getColumnas());
-        this.robots.clear();
-        int numRobots = calcularCantidadDeRobots(tablero.getFilas(), tablero.getColumnas());
-        this.robots = (ArrayList<Robot>) generadorDeEntidades.generarRobots(numRobots, jugador, nivelActual); // Aumentar dificultad con el nivel
-
-        int[] centro = tablero.obtenerCentro();
-        jugador.actualizarPosicion(centro[0], centro[1]);
-
-        tablero.agregarRecolectables(generadorDeEntidades.generarRecolectables(4, jugador, robots, tablero.getIncendios()));
-    }
-
     private int calcularCantidadDeRobots(int filas, int columnas) {
         int totalCeldas = filas * columnas;
 
@@ -180,17 +165,36 @@ public class Juego {
         return Math.min(cantidadCalculada, maxRobots);
     }
 
-
-    public void reiniciarJuego() {
+    private void cambiarNivel(int nuevoNivel, boolean resetearJugador) {
         tablero.vaciarRecolectables();
         tablero.vaciarIncendios();
-        this.nivelActual = 0;
+        this.nivelActual = nuevoNivel;
         this.recursosRecolectados = 0;
+
         int[] centro = tablero.obtenerCentro();
-        jugador = new Jugador(centro[0], centro[1]);
+        if (resetearJugador) {
+            jugador = new Jugador(centro[0], centro[1]);
+        } else {
+            jugador.actualizarPosicion(centro[0], centro[1]);
+            jugador.aumentarUsosTeletransportacion();
+        }
+
+        this.tablero = new Tablero(tablero.getFilas(), tablero.getColumnas());
+
+        int numRobots = nuevoNivel == 0 ? numRobotsInicial
+                : calcularCantidadDeRobots(tablero.getFilas(), tablero.getColumnas());
+
         robots.clear();
-        this.robots = (ArrayList<Robot>) generadorDeEntidades.generarRobots(numRobotsInicial, jugador, 0);
+        this.robots = (ArrayList<Robot>) generadorDeEntidades.generarRobots(numRobots, jugador, nuevoNivel);
+
         tablero.agregarRecolectables(generadorDeEntidades.generarRecolectables(4, jugador, robots, tablero.getIncendios()));
     }
-    // consultar: que se reinicie el juego implica que el jugador tenga q volver seleccionar el tablero y todo eso, o simplemente usamos el mismo tablero y reiniciamos todos los puntos obtenidos y etc?
+
+    public void avanzarNivel() {
+        cambiarNivel(nivelActual+1, false);
+    }
+
+    public void reiniciarJuego() {
+        cambiarNivel(0, true);
+    }
 }
