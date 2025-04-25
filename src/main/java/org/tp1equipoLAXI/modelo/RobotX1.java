@@ -50,8 +50,8 @@ public class RobotX1 extends Robot{
         List<int[]> posiciones = new ArrayList<>();
         int[][] direcciones = {
                 {-1, -1}, {-1, 0}, {-1, 1},
-                {0, -1},           {0, 1},
-                {1, -1},  {1, 0},  {1, 1}
+                {0, -1}, {0, 0}, {0, 1},
+                {1, -1}, {1, 0}, {1, 1}
         };
 
         for (int[] dir : direcciones) {

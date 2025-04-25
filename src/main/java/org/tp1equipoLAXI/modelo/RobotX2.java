@@ -60,8 +60,6 @@ public class RobotX2 extends Robot{
 
         for (int dx : posiblesSaltos) {
             for (int dy : posiblesSaltos) {
-                if (dx == 0 && dy == 0) continue; // no quedarse en el lugar
-
                 int nuevaX = getX() + dx;
                 int nuevaY = getY() + dy;
 
