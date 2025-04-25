@@ -15,9 +15,7 @@ public class Vista {
     private final Scene escena;
     private final BorderPane root;
 
-    public Vista(Stage escenario, Juego juego) {
-        int filas = juego.getTablero().getFilas();
-        int columnas = juego.getTablero().getColumnas();
+    public Vista(Stage escenario, Juego juego, int filas, int columnas) {
 
         //me traigo las vistas q modularicé
         topBar = new VistaTopBar();

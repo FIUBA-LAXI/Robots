@@ -1,27 +1,55 @@
 package org.tp1equipoLAXI;
 
 import javafx.application.Application;
+import javafx.scene.control.TextInputDialog;
 import javafx.stage.Stage;
 import org.tp1equipoLAXI.controlador.Controlador;
 import org.tp1equipoLAXI.modelo.Juego;
 import org.tp1equipoLAXI.vista.Vista;
 
+import java.util.Optional;
+
 public class App extends Application {
 
     @Override
     public void start(Stage escenario) {
-        // 1. Crear y preparar el modelo
-        Juego juego = new Juego(10, 10, 5);
+        // 1. Pedir dimensiones al usuario
+        int filas = pedirEntero("Ingrese la cantidad de filas del tablero:");
+        int columnas = pedirEntero("Ingrese la cantidad de columnas del tablero:");
 
-        // 2. Crear la vista
-        Vista vista = new Vista(escenario, juego);
+        // 2. Crear el modelo con las dimensiones ingresadas
+        Juego juego = new Juego(filas, columnas, 5);
 
-        // 3. Crear el controlador y registrar eventos
+        // 3. Crear la vista con dimensiones también
+        Vista vista = new Vista(escenario, juego, filas, columnas);
+
+        // 4. Crear el controlador y registrar eventos
         Controlador controlador = new Controlador(juego, vista);
         vista.registrarEventos(controlador);
 
-        // 4. Render inicial
+        // 5. Render inicial
         vista.actualizar(juego);
+    }
+
+    private int pedirEntero(String mensaje) {
+        while (true) {
+            TextInputDialog dialog = new TextInputDialog();
+            dialog.setTitle("Configuración del tablero");
+            dialog.setHeaderText(null);
+            dialog.setContentText(mensaje);
+
+            Optional<String> resultado = dialog.showAndWait();
+            if (resultado.isPresent()) {
+                try {
+                    int valor = Integer.parseInt(resultado.get());
+                    if (valor >= 3 && valor <= 30) return valor; // Podés ajustar este rango
+                } catch (NumberFormatException e) {
+                    // ignorar, vuelve a pedir
+                }
+            } else {
+                System.exit(0); // Cierra si cancela
+            }
+        }
     }
 
     public static void main(String[] args) {
