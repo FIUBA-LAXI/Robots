@@ -32,7 +32,7 @@ public class Juego {
         this.motor = new MotorDeColisiones();
         this.generadorDeEntidades = new GeneradorDeEntidades(filas, columnas);
         int[] centro = tablero.obtenerCentro();
-        this.jugador = new Jugador(centro[0], centro[1]); // Posición inicial del jugador
+        this.jugador = new Jugador(centro[1], centro[0]); // Posición inicial del jugador
         this.nivelActual = 0;
         this.recursosRecolectados = 0;
 
@@ -173,7 +173,7 @@ public class Juego {
 
         int[] centro = tablero.obtenerCentro();
         if (resetearJugador) {
-            jugador = new Jugador(centro[0], centro[1]);
+            jugador = new Jugador(centro[1], centro[0]);
         } else {
             jugador.actualizarPosicion(centro[0], centro[1]);
             jugador.aumentarUsosTeletransportacion();

@@ -13,7 +13,7 @@ public class GeneradorDePosiciones {
     }
 
     public int[] generarPosicionAleatoria() {
-        return new int[] { random.nextInt(filas), random.nextInt(columnas) };
+        return new int[] { random.nextInt(columnas), random.nextInt(filas) };
     }
 
     public int[] generarConDistanciaMinima(int[][] posiciones, int d) {

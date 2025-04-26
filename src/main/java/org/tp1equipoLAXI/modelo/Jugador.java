@@ -63,10 +63,10 @@ public class Jugador extends Posicion{
         int y = getY();
         switch (direccion) {
             case ARRIBA:
-                y++;
+                y--;
                 break;
             case ABAJO:
-                y--;
+                y++;
                 break;
             case IZQUIERDA:
                 x--;
@@ -76,19 +76,19 @@ public class Jugador extends Posicion{
                 break;
             case DIAGONAL_ARRIBA_IZQUIERDA:
                 x--;
-                y++;
+                y--;
                 break;
             case DIAGONAL_ARRIBA_DERECHA:
                 x++;
-                y++;
+                y--;
                 break;
             case DIAGONAL_ABAJO_IZQUIERDA:
                 x--;
-                y--;
+                y++;
                 break;
             case DIAGONAL_ABAJO_DERECHA:
                 x++;
-                y--;
+                y++;
                 break;
         }
         if (ValidadorDeMovimiento.validarMovimiento(tablero, x, y, Objeto.JUGADOR)) {

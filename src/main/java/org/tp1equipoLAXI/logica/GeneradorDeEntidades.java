@@ -19,14 +19,19 @@ public class GeneradorDeEntidades extends GeneradorDePosiciones {
         int cantidadX2 = (int) (cantidad * proporcionX2);
         int cantidadX1 = cantidad - cantidadX2;
 
+        List<int[]> posicionesOcupadas = new ArrayList<>();
+        posicionesOcupadas.add(new int[] { jugador.getX(), jugador.getY() });
+
         for (int i = 0; i < cantidadX2; i++) {
-            int[] pos = generarConDistanciaMinima(new int[][] { { jugador.getX(), jugador.getY() } }, 3);
+            int[] pos = generarConDistanciaMinima(posicionesOcupadas.toArray(new int[0][]), 3);
             robots.add(new RobotX2(pos[0], pos[1]));
+            posicionesOcupadas.add(pos);
         }
 
         for (int i = 0; i < cantidadX1; i++) {
-            int[] pos = generarConDistanciaMinima(new int[][] { { jugador.getX(), jugador.getY() } }, 3);
+            int[] pos = generarConDistanciaMinima(posicionesOcupadas.toArray(new int[0][]), 3);
             robots.add(new RobotX1(pos[0], pos[1]));
+            posicionesOcupadas.add(pos);
         }
 
         return robots;
