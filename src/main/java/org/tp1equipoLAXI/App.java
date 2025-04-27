@@ -42,9 +42,13 @@ public class App extends Application {
             if (resultado.isPresent()) {
                 try {
                     int valor = Integer.parseInt(resultado.get());
-                    if (valor >= 3 && valor <= 30) return valor; // Podés ajustar este rango
+                    if (valor >= 10 && valor <= 20) {
+                        return valor; // Ok
+                    } else {
+                        mostrarError("El valor debe estar entre 10 y 20.");
+                    }
                 } catch (NumberFormatException e) {
-                    // ignorar, vuelve a pedir
+                    mostrarError("Debe ingresar un número válido.");
                 }
             } else {
                 System.exit(0); // Cierra si cancela
@@ -52,6 +56,14 @@ public class App extends Application {
         }
     }
 
+
+    private void mostrarError(String mensaje) {
+        javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.WARNING);
+        alert.setTitle("Entrada inválida");
+        alert.setHeaderText(null);
+        alert.setContentText(mensaje);
+        alert.showAndWait();
+    }
     public static void main(String[] args) {
         launch(args);
     }

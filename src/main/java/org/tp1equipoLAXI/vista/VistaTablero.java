@@ -26,29 +26,34 @@ public class VistaTablero {
 
         for (int y = 0; y < filas; y++) {
             for (int x = 0; x < columnas; x++) {
-                StackPane celda = new StackPane();
-                celda.setStyle("-fx-border-color: #000000; -fx-background-color: #FFFFFF;");
-                final int cx = x, cy = y;
-
-                celda.setOnMouseEntered(e -> {
-                    if (modoTeleportSafe)
-                        celda.setBackground(new Background(new BackgroundFill(Color.rgb(0, 255, 0, 0.3), CornerRadii.EMPTY, Insets.EMPTY)));
-                });
-
-                celda.setOnMouseExited(e -> {
-                    if (modoTeleportSafe)
-                        celda.setBackground(Background.EMPTY);
-                });
-
-                celda.setOnMouseClicked(e -> {
-                    if (modoTeleportSafe && clickListener != null)
-                        clickListener.onCeldaClick(cx, cy);
-                });
+                StackPane celda = getStackPane(x, y);
 
                 grilla.add(celda, x, y);
                 celdas[y][x] = celda;
             }
         }
+    }
+
+    private StackPane getStackPane(int x, int y) {
+        StackPane celda = new StackPane();
+        celda.setStyle("-fx-border-color: #000000; -fx-background-color: #FFFFFF;");
+        final int cx = x, cy = y;
+
+        celda.setOnMouseEntered(e -> {
+            if (modoTeleportSafe)
+                celda.setBackground(new Background(new BackgroundFill(Color.rgb(0, 255, 0, 0.3), CornerRadii.EMPTY, Insets.EMPTY)));
+        });
+
+        celda.setOnMouseExited(e -> {
+            if (modoTeleportSafe)
+                celda.setBackground(Background.EMPTY);
+        });
+
+        celda.setOnMouseClicked(e -> {
+            if (modoTeleportSafe && clickListener != null)
+                clickListener.onCeldaClick(cx, cy);
+        });
+        return celda;
     }
 
     public GridPane obtenerContenedor() {
