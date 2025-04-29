@@ -27,7 +27,7 @@ public class Vista {
         root.setBottom(bottomBar.obtenerContenedor());
         root.setCenter(tablero.obtenerContenedor());
 
-        escena = new Scene(root, columnas * 40, filas * 40 + 80);
+        escena = new Scene(root, columnas * 25, filas * 25 + 80);
         escenario.setTitle("Juego Robots");
         escenario.setScene(escena);
         escenario.show();

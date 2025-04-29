@@ -42,10 +42,10 @@ public class App extends Application {
             if (resultado.isPresent()) {
                 try {
                     int valor = Integer.parseInt(resultado.get());
-                    if (valor >= 10 && valor <= 20) {
+                    if (valor >= 10 && valor <= 30) {
                         return valor; // Ok
                     } else {
-                        mostrarError("El valor debe estar entre 10 y 20.");
+                        mostrarError("El valor debe estar entre 10 y 30");
                     }
                 } catch (NumberFormatException e) {
                     mostrarError("Debe ingresar un número válido.");

@@ -17,11 +17,11 @@ public class VistaTablero {
         celdas = new StackPane[filas][columnas];
 
         for (int i = 0; i < columnas; i++) {
-            grilla.getColumnConstraints().add(new ColumnConstraints(40));
+            grilla.getColumnConstraints().add(new ColumnConstraints(25));
         }
 
         for (int i = 0; i < filas; i++) {
-            grilla.getRowConstraints().add(new RowConstraints(40));
+            grilla.getRowConstraints().add(new RowConstraints(25));
         }
 
         for (int y = 0; y < filas; y++) {

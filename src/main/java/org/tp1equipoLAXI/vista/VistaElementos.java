@@ -18,8 +18,8 @@ public class VistaElementos {
         ImageView view = new ImageView(spriteSheet);
         view.setViewport(new javafx.geometry.Rectangle2D(
                 index * SPRITE_WIDTH, 0, SPRITE_WIDTH, SPRITE_HEIGHT));
-        view.setFitWidth(35);
-        view.setFitHeight(35);
+        view.setFitWidth(22);
+        view.setFitHeight(22);
         return view;
     }
 
