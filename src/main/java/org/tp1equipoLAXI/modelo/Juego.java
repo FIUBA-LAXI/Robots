@@ -3,6 +3,7 @@ package org.tp1equipoLAXI.modelo;
 import org.tp1equipoLAXI.logica.MotorDeColisiones;
 import org.tp1equipoLAXI.logica.ValidadorDeMovimiento;
 import org.tp1equipoLAXI.logica.GeneradorDeEntidades;
+import org.tp1equipoLAXI.vista.MensajesListener;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -24,6 +25,11 @@ public class Juego {
     private final MotorDeColisiones motor;
     private final GeneradorDeEntidades generadorDeEntidades;
     private final ValidadorDeMovimiento validadorDeMovimiento;
+    private MensajesListener mensajelistener;
+
+    public void setMensajesListener(MensajesListener listener) {
+        this.mensajelistener = listener;
+    }
 
     //Agregar 4 recolectables
     public Juego(int filas, int columnas) {
@@ -162,7 +168,7 @@ public class Juego {
         int maxRobots = (int) (totalCeldas * 0.3);
 
         // Fórmula de crecimiento: robotsBase + nivel * 2
-        int cantidadCalculada = (int) ((totalCeldas * 0.04) + nivelActual * 2);
+        int cantidadCalculada = (int) ((totalCeldas * 0.02) + nivelActual * 2);
 
         return Math.min(cantidadCalculada, maxRobots);
     }
@@ -196,9 +202,15 @@ public class Juego {
 
     public void avanzarNivel() {
         cambiarNivel(nivelActual+1, false);
+        if (mensajelistener != null) {
+            mensajelistener.onNivelCompletado(nivelActual); // le digo a la vista que se avanzó de nivel
+        }
     }
 
     public void reiniciarJuego() {
         cambiarNivel(0, true);
+        if (mensajelistener != null) {
+            mensajelistener.onDerrota(); // le digo a la vista q se perdio
+        }
     }
 }
