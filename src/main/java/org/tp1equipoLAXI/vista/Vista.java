@@ -18,7 +18,7 @@ public class Vista {
     public Vista(Stage escenario, Juego juego, int filas, int columnas) {
 
         //me traigo las vistas q modularicé
-        topBar = new VistaTopBar();
+        topBar = new VistaTopBar(juego.getTablero().getSizeRecolectables(), juego.getJugador().getUsosTeletransportacionSegura());
         bottomBar = new VistaBottomBar();
         tablero = new VistaTablero(filas, columnas);
 
@@ -34,7 +34,7 @@ public class Vista {
     }
 
     public void actualizar(Juego juego) {
-        topBar.actualizar(juego.getJugador().getPuntaje(), juego.getNivelActual());
+        topBar.actualizar(juego.getJugador().getPuntaje(), juego.getNivelActual(), juego.getTablero().getSizeRecolectables(), juego.getJugador().getUsosTeletransportacionSegura());
         tablero.actualizar(juego);
     }
 

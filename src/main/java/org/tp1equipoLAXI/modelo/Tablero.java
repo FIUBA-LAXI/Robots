@@ -49,6 +49,10 @@ public class Tablero {
         incendios.remove(incendio);
     }
 
+    public int getSizeRecolectables() {
+        return recolectables.size();
+    }
+
     public void vaciarRecolectables() {
         recolectables.clear();
     }
