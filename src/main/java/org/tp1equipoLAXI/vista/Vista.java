@@ -16,7 +16,6 @@ public class Vista {
     private final BorderPane root;
 
     public Vista(Stage escenario, Juego juego, int filas, int columnas) {
-
         //me traigo las vistas q modularicé
         topBar = new VistaTopBar(juego.getTablero().getSizeRecolectables(), juego.getJugador().getUsosTeletransportacionSegura());
         bottomBar = new VistaBottomBar();
@@ -41,6 +40,14 @@ public class Vista {
     public void mostrarError(String mensaje) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Error");
+        alert.setHeaderText(null);
+        alert.setContentText(mensaje);
+        alert.showAndWait();
+    }
+
+    public void mostrarMensajeNivelCompletado(String mensaje) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Nivel Completado");
         alert.setHeaderText(null);
         alert.setContentText(mensaje);
         alert.showAndWait();

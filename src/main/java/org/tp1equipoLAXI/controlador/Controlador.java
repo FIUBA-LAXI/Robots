@@ -3,6 +3,7 @@ package org.tp1equipoLAXI.controlador;
 import javafx.scene.input.KeyCode;
 import org.tp1equipoLAXI.modelo.Direccion;
 import org.tp1equipoLAXI.modelo.Juego;
+import org.tp1equipoLAXI.vista.MensajesListener;
 import org.tp1equipoLAXI.vista.Vista;
 import org.tp1equipoLAXI.vista.OnCeldaClickListener;
 
@@ -13,6 +14,17 @@ public class Controlador {
     public Controlador(Juego juego, Vista vista) {
         this.juego = juego;
         this.vista = vista;
+
+        juego.setMensajesListener(new MensajesListener() {
+            @Override
+            public void onDerrota() {
+                vista.mostrarError("¡Perdiste! Reiniciando...");
+            }
+
+            @Override
+            public void onNivelCompletado(int nuevoNivel) {
+                vista.mostrarMensajeNivelCompletado("¡Felicitaciones! Nivel " + nuevoNivel + " completado.");            }
+        });
 
         // Suscribimos el listener de celda click para teleport seguro
         vista.setOnCeldaClickListener(new OnCeldaClickListener() {
@@ -38,7 +50,6 @@ public class Controlador {
                 }
             }
         });
-
         // Movimiento con teclado
         vista.obtenerEscena().setOnKeyPressed(e -> {
             KeyCode code = e.getCode();
@@ -112,4 +123,6 @@ public class Controlador {
         juego.procesarTurno(null);
         vista.actualizar(juego);
     }
+
+
 }
