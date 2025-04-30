@@ -42,7 +42,7 @@ public class GeneradorDeEntidades extends GeneradorDePosiciones {
         List<Recolectable> recolectables = new ArrayList<>();
 
         while (recolectables.size() < cantidad) {
-            int[] pos = generarConDistanciaMinima(obtenerPosicionesConJugador(jugador, robots, incendios, recolectables), 1);
+            int[] pos = generarConDistanciaMinima(obtenerPosicionesConJugador(jugador, robots, incendios, recolectables), 3);
             recolectables.add(new Recolectable(pos[0], pos[1]));
         }
 

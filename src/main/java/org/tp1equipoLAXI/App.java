@@ -18,7 +18,7 @@ public class App extends Application {
         int columnas = pedirEntero("Ingrese la cantidad de columnas del tablero:");
 
         // 2. Crear el modelo con las dimensiones ingresadas
-        Juego juego = new Juego(filas, columnas, 5);
+        Juego juego = new Juego(filas, columnas);
 
         // 3. Crear la vista con dimensiones también
         Vista vista = new Vista(escenario, juego, filas, columnas);

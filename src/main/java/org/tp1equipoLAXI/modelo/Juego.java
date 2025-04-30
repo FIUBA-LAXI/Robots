@@ -26,9 +26,9 @@ public class Juego {
     private final ValidadorDeMovimiento validadorDeMovimiento;
 
     //Agregar 4 recolectables
-    public Juego(int filas, int columnas, int numRobotsInicial) {
+    public Juego(int filas, int columnas) {
         this.tablero = new Tablero(filas, columnas);
-        this.numRobotsInicial = numRobotsInicial;
+        this.numRobotsInicial = calcularCantidadDeRobots(filas, columnas);
         this.motor = new MotorDeColisiones();
         this.generadorDeEntidades = new GeneradorDeEntidades(filas, columnas);
         int[] centro = tablero.obtenerCentro();
@@ -160,7 +160,7 @@ public class Juego {
         int maxRobots = (int) (totalCeldas * 0.3);
 
         // Fórmula de crecimiento: robotsBase + nivel * 2
-        int cantidadCalculada = 5 + nivelActual * 2;
+        int cantidadCalculada = (int) ((totalCeldas * 0.04) + nivelActual * 2);
 
         return Math.min(cantidadCalculada, maxRobots);
     }
