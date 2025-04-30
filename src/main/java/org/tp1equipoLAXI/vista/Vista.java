@@ -1,5 +1,7 @@
 package org.tp1equipoLAXI.vista;
 
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.layout.BorderPane;
@@ -26,9 +28,13 @@ public class Vista {
         root.setBottom(bottomBar.obtenerContenedor());
         root.setCenter(tablero.obtenerContenedor());
 
-        escena = new Scene(root, columnas * 25, filas * 25 + 80);
+        BorderPane.setAlignment(tablero.obtenerContenedor(), Pos.CENTER);
+
+        escena = new Scene(root);
         escenario.setTitle("Juego Robots");
         escenario.setScene(escena);
+        escenario.sizeToScene(); // ajusta el tamaño automáticamente
+        escenario.centerOnScreen();
         escenario.show();
     }
 

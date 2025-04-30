@@ -17,11 +17,17 @@ public class VistaTablero {
         celdas = new StackPane[filas][columnas];
 
         for (int i = 0; i < columnas; i++) {
-            grilla.getColumnConstraints().add(new ColumnConstraints(25));
+            ColumnConstraints cc = new ColumnConstraints();
+            cc.setPercentWidth(100.0 / columnas); // distribuir ancho en %
+            cc.setHgrow(Priority.ALWAYS);
+            grilla.getColumnConstraints().add(cc);
         }
 
         for (int i = 0; i < filas; i++) {
-            grilla.getRowConstraints().add(new RowConstraints(25));
+            RowConstraints rc = new RowConstraints();
+            rc.setPercentHeight(100.0 / filas); // distribuir alto en %
+            rc.setVgrow(Priority.ALWAYS);
+            grilla.getRowConstraints().add(rc);
         }
 
         for (int y = 0; y < filas; y++) {
@@ -32,6 +38,11 @@ public class VistaTablero {
                 celdas[y][x] = celda;
             }
         }
+
+        grilla.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
+        int celdaSize = 25;
+        grilla.setPrefWidth(columnas * celdaSize);
+        grilla.setPrefHeight(filas * celdaSize);
     }
 
     private StackPane getStackPane(int x, int y) {
