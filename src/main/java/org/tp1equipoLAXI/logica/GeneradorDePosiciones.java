@@ -16,12 +16,12 @@ public class GeneradorDePosiciones {
         return new int[] { random.nextInt(columnas), random.nextInt(filas) };
     }
 
-    public int[] generarConDistanciaMinima(int[][] posiciones, int d) {
+    public int[] generarConDistanciaMinima(int[][] posiciones, int dPosiciones, int centroX, int centroY, int dCentro) {
         while (true) {
             int[] nueva = generarPosicionAleatoria();
             boolean valido = true;
             for (int[] pos : posiciones) {
-                if (pos != null && distancia(nueva, pos) < d) {
+                if (pos != null && distancia(nueva, pos) < dPosiciones || distancia(nueva, new int[]{centroX, centroY}) < dCentro) {
                     valido = false;
                     break;
                 }

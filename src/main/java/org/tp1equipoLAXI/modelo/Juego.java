@@ -36,9 +36,11 @@ public class Juego {
         this.nivelActual = 0;
         this.recursosRecolectados = 0;
 
-        this.robots = (ArrayList<Robot>) generadorDeEntidades.generarRobots(numRobotsInicial, jugador, nivelActual); // Ejemplo: 5 robots
+        tablero.agregarRecolectables(generadorDeEntidades.generarRecolectables(4, jugador));
 
-        tablero.agregarRecolectables(generadorDeEntidades.generarRecolectables(4, jugador, robots, tablero.getIncendios()));
+        this.robots = (ArrayList<Robot>) generadorDeEntidades.generarRobots(numRobotsInicial, jugador, nivelActual, tablero.getRecolectables());
+
+        eliminarRobotsSobreIncendios();
 
         this.validadorDeMovimiento = new ValidadorDeMovimiento();
     }
@@ -185,9 +187,11 @@ public class Juego {
                 : calcularCantidadDeRobots(tablero.getFilas(), tablero.getColumnas());
 
         robots.clear();
-        this.robots = (ArrayList<Robot>) generadorDeEntidades.generarRobots(numRobots, jugador, nuevoNivel);
 
-        tablero.agregarRecolectables(generadorDeEntidades.generarRecolectables(4, jugador, robots, tablero.getIncendios()));
+        tablero.agregarRecolectables(generadorDeEntidades.generarRecolectables(4, jugador));
+
+        this.robots = (ArrayList<Robot>) generadorDeEntidades.generarRobots(numRobots, jugador, nuevoNivel, tablero.getRecolectables());
+        eliminarRobotsSobreIncendios();
     }
 
     public void avanzarNivel() {
