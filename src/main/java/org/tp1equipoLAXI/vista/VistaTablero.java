@@ -47,7 +47,9 @@ public class VistaTablero {
 
     private StackPane getStackPane(int x, int y) {
         StackPane celda = new StackPane();
-        celda.setStyle("-fx-border-color: #000000; -fx-background-color: #FFFFFF;");
+        Color colorFondo = ((x + y) % 2 == 0) ? Color.LIGHTGRAY : Color.DARKGRAY;
+        celda.setBackground(new Background(new BackgroundFill(colorFondo, CornerRadii.EMPTY, Insets.EMPTY)));
+        celda.setStyle("-fx-border-color: #000000;");
         final int cx = x, cy = y;
 
         celda.setOnMouseEntered(e -> {
