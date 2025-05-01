@@ -40,11 +40,11 @@ public class Controlador {
                 );
 
                 if (!ok) {
-                    // Si falla, mostramos error y dejamos el modo activo
+                    // Si falla, mostramos error y dejamos el modo teleport safe activo
                     vista.mostrarError("Esa posición no es segura. Elija otra.");
                     vista.setModoTeleportSafe(false);
                 } else {
-                    // Si funciona, actualizamos y salimos del modo
+                    // Si funciona, actualizamos y salimos del modo teleport safe
                     juego.procesarTurno(null);
                     vista.actualizar(juego);
                     vista.setModoTeleportSafe(false);

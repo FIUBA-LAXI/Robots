@@ -37,7 +37,7 @@ public class VistaBottomBar {
         HBox infoRobot2 = new HBox(10, imagenRobot2, descripcionRobot2);
         infoRobot2.setAlignment(Pos.CENTER_LEFT);
 
-    // Contenedor completo
+        //Contenedor completo
         VBox infoPersonajes = new VBox(10, infoRobot1, infoRobot2);
         infoPersonajes.setAlignment(Pos.CENTER);
         infoPersonajes.setPadding(new Insets(0, 0, 0, 20));

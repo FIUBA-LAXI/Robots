@@ -31,8 +31,6 @@ public class VistaTopBar {
         levelLabel = new Label("Level: 1");
         recolectablesLabel = new Label("Rec: " + recolectables);
         teleportLabel = new Label("Teleport: " + teleport);
-
-        // estilizandoooo los labels corte hooot
         Font boldFont = Font.font("System", FontWeight.BOLD, 14);
         scoreLabel.setFont(boldFont);
         levelLabel.setFont(boldFont);

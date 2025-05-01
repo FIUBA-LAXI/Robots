@@ -18,14 +18,14 @@ public class VistaTablero {
 
         for (int i = 0; i < columnas; i++) {
             ColumnConstraints cc = new ColumnConstraints();
-            cc.setPercentWidth(100.0 / columnas); // distribuir ancho en %
+            cc.setPercentWidth(100.0 / columnas);
             cc.setHgrow(Priority.ALWAYS);
             grilla.getColumnConstraints().add(cc);
         }
 
         for (int i = 0; i < filas; i++) {
             RowConstraints rc = new RowConstraints();
-            rc.setPercentHeight(100.0 / filas); // distribuir alto en %
+            rc.setPercentHeight(100.0 / filas);
             rc.setVgrow(Priority.ALWAYS);
             grilla.getRowConstraints().add(rc);
         }

@@ -42,7 +42,7 @@ public class MotorDeColisiones {
     public void resolverColisionEntreJugadorYIncendio(Jugador jugador, List<Incendio> incendios) {
         for (Incendio incendio : incendios) {
             if (jugador.getPosicion().esIgualA(incendio.getPosicion())) {
-                incendio.interactuar(null, jugador); // Pasar null como juego ya que no se usa en la implementación actual
+                incendio.interactuar(null, jugador);
             }
         }
     }
@@ -52,8 +52,8 @@ public class MotorDeColisiones {
         while (it.hasNext()) {
             Recolectable r = it.next();
             if (jugador.getPosicion().esIgualA(r.getPosicion())) {
-                r.interactuar(juego, jugador); // interacción con el recurso
-                it.remove(); // se elimina del tablero
+                r.interactuar(juego, jugador);
+                it.remove();
             }
         }
     }

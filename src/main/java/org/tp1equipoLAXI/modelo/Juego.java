@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 /*
- * Clase principal que orquesta la lógica del juego.
+ * Clase principal que orquesta el flujo del juego.
  * Administra el estado general: tablero, jugador, robots, nivel, y recursos recolectados.
  * Se encarga de procesar cada turno, manejar el avance de nivel,
  * verificar condiciones de fin del juego y reiniciar la partida.
@@ -39,7 +39,7 @@ public class Juego {
         this.motor = new MotorDeColisiones();
         this.generadorDeEntidades = new GeneradorDeEntidades(filas, columnas);
         int[] centro = tablero.obtenerCentro();
-        this.jugador = new Jugador(centro[1], centro[0]); // Posición inicial del jugador
+        this.jugador = new Jugador(centro[1], centro[0]);
         this.nivelActual = 0;
         this.recursosRecolectados = 0;
         this.validadorDeMovimiento = new ValidadorDeMovimiento();
@@ -91,7 +91,7 @@ public class Juego {
         // Limitar al 30% de ocupación como máximo
         int maxRobots = (int) (totalCeldas * 0.3);
 
-        // Fórmula de crecimiento: robotsBase + nivel * 2
+        // Fórmula de crecimiento: (robotsBase) 2% + nivel * 2
         int cantidadCalculada = (int) ((totalCeldas * 0.02) + nivelActual * 2);
 
         return Math.min(cantidadCalculada, maxRobots);
@@ -123,14 +123,14 @@ public class Juego {
     public void avanzarNivel() {
         cambiarNivel(nivelActual+1, false);
         if (mensajelistener != null) {
-            mensajelistener.onNivelCompletado(nivelActual); // le digo a la vista que se avanzó de nivel
+            mensajelistener.onNivelCompletado(nivelActual);
         }
     }
 
     public void reiniciarJuego() {
         cambiarNivel(0, true);
         if (mensajelistener != null) {
-            mensajelistener.onDerrota(); // le digo a la vista q se perdio
+            mensajelistener.onDerrota();
         }
     }
 }

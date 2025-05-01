@@ -28,7 +28,7 @@ public class RobotX1 extends Robot{
     protected int[] calcularPasosHaciaJugador(Jugador jugador) {
         int dx = Integer.compare(jugador.getX(), getX());
         int dy = Integer.compare(jugador.getY(), getY());
-        return new int[]{dx, dy}; // Sólo 1 paso en cada eje como máximo
+        return new int[]{dx, dy};
     }
 
     @Override

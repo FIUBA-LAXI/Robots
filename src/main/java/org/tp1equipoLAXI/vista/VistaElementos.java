@@ -24,22 +24,22 @@ public class VistaElementos {
     }
 
     public static ImageView jugador() {
-        return getSprite(0); // Primer sprite
+        return getSprite(0);
     }
 
     public static ImageView robot1() {
-        return getSprite(5); // Sexto sprite (index 5)
+        return getSprite(5);
     }
 
     public static ImageView robot2() {
-        return getSprite(9); // Décimo sprite (index 9)
+        return getSprite(9);
     }
 
     public static ImageView explosion() {
-        return getSprite(13); // Estallido (index 13)
+        return getSprite(13);
     }
 
     public static ImageView diamante() {
-        return getSprite(14); // Último sprite (index 14)
+        return getSprite(14);
     }
 }

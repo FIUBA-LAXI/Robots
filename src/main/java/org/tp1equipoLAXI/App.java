@@ -43,7 +43,7 @@ public class App extends Application {
                 try {
                     int valor = Integer.parseInt(resultado.get());
                     if (valor >= 10 && valor <= 30) {
-                        return valor; // Ok
+                        return valor;
                     } else {
                         mostrarError("El valor debe estar entre 10 y 30");
                     }
@@ -51,7 +51,7 @@ public class App extends Application {
                     mostrarError("Debe ingresar un número válido.");
                 }
             } else {
-                System.exit(0); // Cierra si cancela
+                System.exit(0);
             }
         }
     }

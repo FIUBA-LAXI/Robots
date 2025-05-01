@@ -14,7 +14,7 @@ public class GeneradorDeEntidades extends GeneradorDePosiciones {
     public List<Robot> generarRobots(int cantidad, Jugador jugador, int nivel, List<Recolectable> recolectables) {
         List<Robot> robots = new ArrayList<>();
 
-        // Calcular proporción de dificultad: va del 0.2 (20%) al 0.8 (80%) según el nivel
+        // Calcular proporción de dificultad en base a tipos de robots: va del 0.2 (20%) al 0.8 (80%) según el nivel
         double proporcionX2 = Math.min(0.2 + (nivel * 0.1), 0.8); // se va acercando a 80%
         int cantidadX2 = (int) (cantidad * proporcionX2);
         int cantidadX1 = cantidad - cantidadX2;
@@ -48,7 +48,6 @@ public class GeneradorDeEntidades extends GeneradorDePosiciones {
     private int[][] obtenerPosiciones(List<? extends Posicion>... listas) {
         List<int[]> posiciones = new ArrayList<>();
 
-        // Agregamos posiciones de todas las listas
         for (List<? extends Posicion> lista : listas) {
             for (Posicion p : lista) {
                 posiciones.add(new int[]{p.getX(), p.getY()});

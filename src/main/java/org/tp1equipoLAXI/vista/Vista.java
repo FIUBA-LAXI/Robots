@@ -18,7 +18,6 @@ public class Vista {
     private final BorderPane root;
 
     public Vista(Stage escenario, Juego juego, int filas, int columnas) {
-        //me traigo las vistas q modularicé
         topBar = new VistaTopBar(juego.getTablero().getSizeRecolectables(), juego.getJugador().getUsosTeletransportacionSegura());
         bottomBar = new VistaBottomBar();
         tablero = new VistaTablero(filas, columnas);
@@ -33,7 +32,7 @@ public class Vista {
         escena = new Scene(root);
         escenario.setTitle("Juego Robots");
         escenario.setScene(escena);
-        escenario.sizeToScene(); // ajusta el tamaño automáticamente
+        escenario.sizeToScene();
         escenario.centerOnScreen();
         escenario.show();
     }

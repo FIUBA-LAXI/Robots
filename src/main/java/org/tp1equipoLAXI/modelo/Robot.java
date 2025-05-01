@@ -9,7 +9,7 @@ import static org.tp1equipoLAXI.logica.ValidadorDeMovimiento.validarMovimientoPa
  * Los robots se mueven automáticamente hacia la posición del jugador
  * después de cada movimiento de este.
  * Dependiendo del tipo, se moverán una o dos celdas por turno.
- * Existen dos subtipos: RobotLento (1x) y RobotRapido (2x),
+ * Existen dos subtipos: RobotX2 y RobotX1,
  * implementados mediante polimorfismo.
  */
 public abstract class Robot extends Posicion {

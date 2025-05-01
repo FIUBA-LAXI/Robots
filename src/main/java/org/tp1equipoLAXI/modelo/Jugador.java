@@ -5,10 +5,10 @@ import java.util.List;
 
 /*
  * Representa al jugador dentro del juego.
- * Tiene una posición actual en el tablero y una cantidad de usos de teletransportación segura.
+ * Tiene una posición actual en el tablero, una flag de si está vivo o muerto,
+ * un puntaje y una cantidad de usos de teletransportaciones seguras.
  * El jugador puede moverse en las 8 direcciones posibles o teletransportarse
  * (a una celda aleatoria o a elección si tiene usos seguros).
- * Recolecta recursos al pisar celdas que los contengan.
  */
 public class Jugador extends Posicion{
     private boolean muerto;
