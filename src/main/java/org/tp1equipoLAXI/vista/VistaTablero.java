@@ -18,14 +18,14 @@ public class VistaTablero {
 
         for (int i = 0; i < columnas; i++) {
             ColumnConstraints cc = new ColumnConstraints();
-            cc.setPercentWidth(100.0 / columnas);
+            cc.setPercentWidth(100.0 / columnas); // distribuir ancho en %
             cc.setHgrow(Priority.ALWAYS);
             grilla.getColumnConstraints().add(cc);
         }
 
         for (int i = 0; i < filas; i++) {
             RowConstraints rc = new RowConstraints();
-            rc.setPercentHeight(100.0 / filas);
+            rc.setPercentHeight(100.0 / filas); // distribuir alto en %
             rc.setVgrow(Priority.ALWAYS);
             grilla.getRowConstraints().add(rc);
         }
@@ -47,9 +47,7 @@ public class VistaTablero {
 
     private StackPane getStackPane(int x, int y) {
         StackPane celda = new StackPane();
-        Color colorFondo = ((x + y) % 2 == 0) ? Color.LIGHTGRAY : Color.DARKGRAY;
-        celda.setBackground(new Background(new BackgroundFill(colorFondo, CornerRadii.EMPTY, Insets.EMPTY)));
-        celda.setStyle("-fx-border-color: #000000;");
+        celda.setStyle("-fx-border-color: #000000; -fx-background-color: #FFFFFF;");
         final int cx = x, cy = y;
 
         celda.setOnMouseEntered(e -> {

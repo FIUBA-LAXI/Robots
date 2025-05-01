@@ -41,7 +41,6 @@ public class VistaTopBar {
         barraInfo.setAlignment(Pos.CENTER);
         barraInfo.setStyle("-fx-background-color: #99ccee; -fx-padding: 10;");
 
-
         contenedor = new VBox(barraTitulo, barraInfo);
     }
 
