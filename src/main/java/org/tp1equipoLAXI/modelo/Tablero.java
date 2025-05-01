@@ -70,7 +70,7 @@ public class Tablero {
     }
 
     public boolean estaDentroDelTablero(int x, int y) {
-        return (x >= 0 && x < filas && y >= 0 && y < columnas);
+        return (x >= 0 && x < columnas && y >= 0 && y < filas);
     }
 
     public int[] obtenerCentro() {
