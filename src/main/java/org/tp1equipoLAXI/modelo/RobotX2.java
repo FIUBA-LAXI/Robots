@@ -15,31 +15,21 @@ public class RobotX2 extends Robot{
         return 2;
     }
 
+    /**
+     * RobotX2 se mueve hasta 2 pasos por turno hacia el jugador,
+     * intentando movimiento diagonal o ejes si no puede el ideal.
+     */
     @Override
     public void moverHaciaJugador(Jugador jugador, Tablero tablero) {
         int[] pasos = calcularPasosHaciaJugador(jugador);
         int destinoX = getX() + pasos[0];
         int destinoY = getY() + pasos[1];
 
-        // Intentar el movimiento ideal
-        if (validarMovimientoPasoAPaso(tablero, getX(), getY(), destinoX, destinoY)) {
-            actualizarPosicion(destinoX, destinoY);
-            return;
-        }
-
-        // Intentar eje X solo
-        if (validarMovimientoPasoAPaso(tablero, getX(), getY(), destinoX, getY())) {
-            actualizarPosicion(destinoX, getY());
-            return;
-        }
-
-        // Intentar eje Y solo
-        if (validarMovimientoPasoAPaso(tablero, getX(), getY(), getX(), destinoY)) {
-            actualizarPosicion(getX(), destinoY);
-        }
+        intentarMoverAPosicionPreferida(destinoX, destinoY, tablero);
     }
 
-    private int[] calcularPasosHaciaJugador(Jugador jugador) {
+    @Override
+    protected int[] calcularPasosHaciaJugador(Jugador jugador) {
         int dx = Integer.compare(jugador.getX(), getX());
         int dy = Integer.compare(jugador.getY(), getY());
 
