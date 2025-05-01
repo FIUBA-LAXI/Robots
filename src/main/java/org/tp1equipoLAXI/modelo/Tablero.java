@@ -16,14 +16,12 @@ public class Tablero {
     private final int columnas;
     private List<Recolectable> recolectables;
     private List<Incendio> incendios;
-    private ValidadorDeMovimiento validador;
 
     public Tablero(int filas, int columnas) {
         this.filas = filas;
         this.columnas = columnas;
         this.recolectables = new ArrayList<>();
         this.incendios = new ArrayList<>();
-        this.validador = new ValidadorDeMovimiento();
     }
 
     public int getFilas() {
@@ -41,24 +39,8 @@ public class Tablero {
         return incendios;
     }
 
-    public void eliminarRecolectable(Recolectable recolectable) {
-        recolectables.remove(recolectable);
-    }
-
-    public void eliminarIncendio(Incendio incendio) {
-        incendios.remove(incendio);
-    }
-
     public int getSizeRecolectables() {
         return recolectables.size();
-    }
-
-    public void vaciarRecolectables() {
-        recolectables.clear();
-    }
-
-    public void vaciarIncendios() {
-        incendios.clear();
     }
 
     public void agregarRecolectables(List<Recolectable> recolectable) {
