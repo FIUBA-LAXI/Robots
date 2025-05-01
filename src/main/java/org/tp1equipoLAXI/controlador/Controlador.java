@@ -23,7 +23,8 @@ public class Controlador {
 
             @Override
             public void onNivelCompletado(int nuevoNivel) {
-                vista.mostrarMensajeNivelCompletado("¡Felicitaciones! Nivel " + nuevoNivel + " completado.");            }
+                vista.mostrarMensajeNivelCompletado("¡Felicitaciones! Nivel " + nuevoNivel + " completado.");
+            }
         });
 
         // Suscribimos el listener de celda click para teleport seguro

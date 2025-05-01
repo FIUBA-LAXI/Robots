@@ -8,7 +8,7 @@ public class VistaElementos {
     private static final int SPRITE_WIDTH = 32;
     private static final int SPRITE_HEIGHT = 32;
     private static final Image spriteSheet = new Image(
-            VistaElementos.class.getResourceAsStream("/robots_con_diamante.png")
+            VistaElementos.class.getResourceAsStream("/images/robots_con_diamante.png")
     );
 
     /**
