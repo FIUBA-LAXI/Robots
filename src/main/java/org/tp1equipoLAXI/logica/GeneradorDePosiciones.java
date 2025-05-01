@@ -21,10 +21,13 @@ public class GeneradorDePosiciones {
             int[] nueva = generarPosicionAleatoria();
             boolean valido = true;
             for (int[] pos : posiciones) {
-                if (pos != null && distancia(nueva, pos) < dPosiciones || distancia(nueva, new int[]{centroX, centroY}) < dCentro) {
+                if (pos != null && distancia(nueva, pos) < dPosiciones) {
                     valido = false;
                     break;
                 }
+            }
+            if (distancia(nueva, new int[]{centroX, centroY}) < dCentro) {
+                valido = false;
             }
             if (valido) return nueva;
         }
