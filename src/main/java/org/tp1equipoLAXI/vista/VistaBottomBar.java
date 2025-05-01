@@ -5,7 +5,6 @@ import javafx.scene.layout.HBox;
 import javafx.geometry.Pos;
 
 import javafx.geometry.Insets;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
@@ -24,20 +23,27 @@ public class VistaBottomBar {
         HBox botones = new HBox(20, botonTeleporte1, botonTeleporte2, saltearTurno);
         botones.setAlignment(Pos.CENTER);
 
+        //ROBOT 1
+        ImageView imagenRobot1 = VistaElementos.robot1();
+        Text descripcionRobot1 = new Text("Se mueve de a uno");
+        descripcionRobot1.setStyle("-fx-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;");
+        HBox infoRobot1 = new HBox(10, imagenRobot1, descripcionRobot1);
+        infoRobot1.setAlignment(Pos.CENTER_LEFT);
 
-        // 📄 Texto descriptivo
-        Text descripcion = new Text(
-                "Robot 1: se mueve de a uno\n" +
-                        "Robot 2: se mueve de a dos\n"
-        );
-        descripcion.setStyle("-fx-fill: white;");
+        //ROBOT 2
+        ImageView imagenRobot2 = VistaElementos.robot2();
+        Text descripcionRobot2 = new Text("Se mueve de a dos");
+        descripcionRobot2.setStyle("-fx-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;");
+        HBox infoRobot2 = new HBox(10, imagenRobot2, descripcionRobot2);
+        infoRobot2.setAlignment(Pos.CENTER_LEFT);
 
-        HBox infoPersonajes = new HBox(5, descripcion);
-        infoPersonajes.setAlignment(Pos.CENTER_LEFT);
+    // Contenedor completo
+        VBox infoPersonajes = new VBox(10, infoRobot1, infoRobot2);
+        infoPersonajes.setAlignment(Pos.CENTER);
         infoPersonajes.setPadding(new Insets(0, 0, 0, 20));
 
-        contenedor = new VBox(50, botones, infoPersonajes);
-        contenedor.setAlignment(Pos.CENTER_LEFT);
+        contenedor = new VBox(20, botones, infoPersonajes);
+        contenedor.setAlignment(Pos.CENTER);
         contenedor.setStyle("-fx-background-color: #333333; -fx-padding: 10;");
     }
 

@@ -42,4 +42,39 @@ public class VistaElementos {
     public static ImageView diamante() {
         return getSprite(14); // Último sprite (index 14)
     }
+
+    //Ahora, con las teclas!
+
+    private static final Image spriteSheetTeclas = new Image(
+            VistaElementos.class.getResourceAsStream("/images/teclas.png")
+    );
+    private static ImageView getSpriteTeclas(int index) {
+        ImageView view = new ImageView(spriteSheetTeclas);
+        view.setViewport(new javafx.geometry.Rectangle2D(
+                index * SPRITE_WIDTH, 0, SPRITE_WIDTH, SPRITE_HEIGHT));
+        view.setFitWidth(30);
+        view.setFitHeight(30);
+        return view;
+    }
+
+    public static ImageView teclasWASD1() {
+        return getSpriteTeclas(0);
+    }
+
+
+    public static ImageView teclaQ() {
+        return getSpriteTeclas(1);
+    }
+
+    public static ImageView teclaR() {
+        return getSpriteTeclas(2);
+    }
+
+    public static ImageView teclaZ() {
+        return getSpriteTeclas(3);
+    }
+
+    public static ImageView teclaC() {
+        return getSpriteTeclas(4);
+    }
 }
