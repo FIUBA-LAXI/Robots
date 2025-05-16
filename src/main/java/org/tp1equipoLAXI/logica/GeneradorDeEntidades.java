@@ -19,6 +19,17 @@ public class GeneradorDeEntidades extends GeneradorDePosiciones {
         int cantidadX2 = (int) (cantidad * proporcionX2);
         int cantidadX1 = cantidad - cantidadX2;
 
+        // Chequear que, si la cantidad es mayor a dos, haya por lo menos un robot de cada tipo
+        if (cantidad >= 2) {
+            if (cantidadX2 == 0) {
+                cantidadX2 = 1;
+                cantidadX1 = cantidad - 1; //saco uno de los robotX1 para poner uno X2
+            } else if (cantidadX1 == 0) {
+                cantidadX1 = 1;
+                cantidadX2 = cantidad - 1; //sino, hago al revés
+            }
+        }
+
         for (int i = 0; i < cantidadX2; i++) {
             int[] pos = generarConDistanciaMinima(obtenerPosiciones(recolectables), 1, jugador.getX(), jugador.getY(), 3);
             robots.add(new RobotX2(pos[0], pos[1]));
@@ -31,7 +42,6 @@ public class GeneradorDeEntidades extends GeneradorDePosiciones {
 
         return robots;
     }
-
 
     public List<Recolectable> generarRecolectables(int cantidad, Jugador jugador) {
         List<Recolectable> recolectables = new ArrayList<>();
